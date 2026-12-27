@@ -476,47 +476,43 @@ function renderTabs(){
   box.appendChild(b);
  });
 }
-function para(s){return String(s||'').split(/\n\s*\n/).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}
-function bullet(label,txt){return '<p><span class="k">'+esc(label)+'</span>　'+esc(txt)+'</p>'}
-function renderReading(){renderReadingBase();lxReading()}
-function renderReadingBase(){
- var body=$('readBody');if(!body||!cur)return;var c=cur.c,df=cur.df;
- var out='';
+/* 解读全部取自历象引擎成文，不再使用本站自拼文案 */
+function lxBlk(h,t){return t?'<div><b style="color:var(--hi)">'+esc(h)+'</b><br>'+esc(t)+'</div>':''}
+function renderReading(){
+ var body=$('readBody');if(!body||!cur)return;
+ var c=cur.c,h='';
  if(readIdx===0){
-  out+='<p><span class="k">'+esc(c.dayMaster)+'</span> 日主　'+esc(c.dayMasterText)+'</p>';
-  out+=bullet(lang==='zh'?'婚姻宫':'Partnership palace',c.spouseText);
-  out+=para((c.tiaohou&&c.tiaohou.txt)||'');
-  if(c.yong&&c.yong.yongWx)out+=bullet(lang==='zh'?'用神方向':'Helpful element',lang==='zh'?'盘里最需要「'+c.yong.yongWx+'」来调和；喜 '+c.yong.xi.join('、')+'，留意 '+c.yong.ji.join('、')+'。':'Most helped by '+c.yong.yongWx+'.');
+  var p=E.personalityReport(c);
+  h=p&&p.summary?'<p>'+esc(p.summary)+'</p>':'';
  }else if(readIdx===1){
-  out+=para(c.dayMasterText);
-  if(c.strength&&c.strength.ling)out+=bullet(lang==='zh'?'得令与否':'Seasonal strength',c.strength.ling.txt);
-  if(c.strength&&c.strength.di)out+=bullet(lang==='zh'?'根基':'Roots',c.strength.di.desc);
+  var p=E.personalityReport(c);
+  h=lxBlk(p.base.gan+' · '+p.base.tag,p.base.core+'。'+(p.base.bai||''))
+   +[['外在',p.front],['内在',p.inner],['气场',p.personaLevel],['时令',p.season]].map(function(a){return a[1]?lxBlk(a[0]+' · '+a[1].tag,a[1].desc):''}).join('');
  }else if(readIdx===2){
-  out+=para(c.spouseText);
-  if(df&&df.love){out+='<p><span class="k">'+esc(df.love.title)+'</span>　'+esc(df.love.oneLine)+'</p>';
-   (df.love.points||[]).forEach(function(p){out+=bullet(p.label,p.text)});
-   out+='<p>'+esc(df.love.tip)+'</p>';}
+  var o=E.loveReport(c);
+  h=lxBlk(o.title,o.oneLine)+o.points.map(function(q){return lxBlk(q.label,q.text)}).join('')+lxBlk('提醒',o.tip);
  }else if(readIdx===3){
-  if(df&&df.career){out+='<p><span class="k">'+esc(df.career.title)+'</span>　'+esc(df.career.oneLine)+'</p>';
-   (df.career.points||[]).forEach(function(p){out+=bullet(p.label,p.text)});
-   out+='<p>'+esc(df.career.tip)+'</p>';}
+  var k=E.careerReport(c);
+  h=[['做事方式',k.levelStyle],['适合环境',k.env],['节奏',k.rhythm]].map(function(a){return a[1]?lxBlk(a[0]+' · '+a[1].tag,a[1].text||a[1].desc):''}).join('')
+   +lxBlk('用神行业',(k.yongTrades||[]).join('、'))+lxBlk('喜神行业',(k.xiTrades||[]).join('、'))
+   +(k.families||[]).map(function(f){return lxBlk(f.key+' · '+f.tag,f.desc)}).join('')
+   +(k.avoids||[]).map(function(v){return lxBlk('少碰 '+v.wx,v.text)}).join('');
  }else if(readIdx===4){
-  if(df&&df.health){out+='<p><span class="k">'+esc(df.health.title)+'</span>　'+esc(df.health.oneLine)+'</p>';
-   (df.health.points||[]).forEach(function(p){out+=bullet(p.label,p.text)});
-   out+='<p>'+esc(df.health.tip)+'</p>';}
+  var o=E.healthReport(c);
+  h=lxBlk(o.title,o.oneLine)+o.points.map(function(q){return lxBlk(q.label,q.text)}).join('')+lxBlk('提醒',o.tip);
  }else if(readIdx===5){
-  if(c.tiaohou)out+=bullet(c.tiaohou.key,c.tiaohou.txt);
-  if(c.yong&&c.yong.root)out+=bullet(lang==='zh'?'用神根气':'Yong root',c.yong.root.note);
-  if(c.wxState&&c.wxState.length)out+=bullet(lang==='zh'?'五行旺衰':'Element states',c.wxState.map(function(x){return x.wx+'（'+x.state+'）'}).join(' · '));
+  if(c.tiaohou)h+=lxBlk(c.tiaohou.key,c.tiaohou.txt);
+  if(c.yong&&c.yong.root)h+=lxBlk('用神 · '+c.yong.yongWx,c.yong.root.note);
+  if(c.wxState&&c.wxState.length)h+=lxBlk('五行旺衰',c.wxState.map(function(x){return x.wx+'（'+x.state+'）'}).join(' · '));
  }else if(readIdx===6){
-  (c.specials||[]).forEach(function(s){out+=bullet(s.name+' · '+s.where,s.note)});
-  if(!(c.specials||[]).length)out+='<p>'+(lang==='zh'?'盘里没有特别的组合标记。':'No special combinations noted.')+'</p>';
+  h=(c.specials||[]).map(function(s){return lxBlk(s.name+' · '+s.where,s.note)}).join('');
+  if(!h)h='<p>'+(lang==='zh'?'盘里没有特别的组合标记。':'No special combinations noted.')+'</p>';
  }else if(readIdx===7){
-  (c.relations||[]).slice(0,14).forEach(function(r){out+=bullet(r.name+'（'+r.parts+'）',r.note)});
+  h=(E.relationReport(c)||[]).map(function(r){return lxBlk(r.name+'（'+r.parts+'）',r.note)}).join('');
  }
- if(!out)out='<p>'+(lang==='zh'?'暂无该维度解读。':'No reading for this topic.')+'</p>';
- if(lang==='en')out+='<div class="en">'+esc(T('en'))+'</div>';
- body.innerHTML=out;
+ if(!h)h='<p>'+(lang==='zh'?'暂无该维度解读。':'No reading for this topic.')+'</p>';
+ if(lang==='en')h+='<div class="en">'+esc(T('en'))+'</div>';
+ body.innerHTML=h;
 }
 function setTab(t){
  $('pro').hidden=!cur;
@@ -619,16 +615,6 @@ function renderDayun(){
  $('lnNote').innerHTML=n?[].concat(n.good||[],n.bad||[],n.rel||[]).map(esc).join('<br>'):'';
  $('lyTitle').textContent='流月 · '+lnYear+' '+sel.g+sel.z+'（节气换月）';
  $('lyStrip').innerHTML=E.liuyue(c,lnYear,sel.g).map(function(m,i){return card(m.jie+'<br>'+m.md,m,i,false,'<span>星 '+m.xingYun+'<br>坐 '+m.ziZuo+'</span>')}).join('');
-}
-/* 历象解盘：性格 / 感情 / 事业 / 健康 */
-function blk(h,t){return t?'<div><b style="color:var(--hi)">'+esc(h)+'</b><br>'+esc(t)+'</div>':''}
-function lxReading(){
- if(!cur||readIdx<1||readIdx>4)return;
- var c=cur.c,h='';
- if(readIdx===1){var p=E.personalityReport(c);h=blk(p.base.gan+' · '+p.base.tag,p.base.core+'。'+(p.base.bai||''))+[['外在',p.front],['内在',p.inner],['气场',p.personaLevel],['时令',p.season]].map(function(a){return a[1]?blk(a[0]+' · '+a[1].tag,a[1].desc):''}).join('')}
- else if(readIdx===3){var k=E.careerReport(c);h=[['做事方式',k.levelStyle],['适合环境',k.env],['节奏',k.rhythm]].map(function(a){return a[1]?blk(a[0]+' · '+a[1].tag,a[1].text||a[1].desc):''}).join('')+blk('用神行业',(k.yongTrades||[]).join('、'))+blk('喜神行业',(k.xiTrades||[]).join('、'))+(k.families||[]).map(function(f){return blk(f.key+' · '+f.tag,f.desc)}).join('')+(k.avoids||[]).map(function(v){return blk('少碰 '+v.wx,v.text)}).join('')}
- else{var o=readIdx===2?E.loveReport(c):E.healthReport(c);h=blk(o.title,o.oneLine)+o.points.map(function(q){return blk(q.label,q.text)}).join('')+blk('提醒',o.tip)}
- $('readBody').innerHTML=h;
 }
 /* 出生地与真太阳时 */
 var CITY=[['北京',116.41],['上海',121.47],['天津',117.2],['重庆',106.55],['广州',113.26],['深圳',114.06],['成都',104.07],['杭州',120.16],['南京',118.8],['武汉',114.31],['西安',108.94],['郑州',113.63],['长沙',112.94],['济南',117],['青岛',120.38],['沈阳',123.43],['大连',121.61],['长春',125.32],['哈尔滨',126.64],['石家庄',114.5],['太原',112.55],['合肥',117.23],['福州',119.3],['厦门',118.09],['南昌',115.86],['南宁',108.37],['海口',110.35],['贵阳',106.63],['昆明',102.83],['拉萨',91.13],['兰州',103.83],['西宁',101.78],['银川',106.23],['乌鲁木齐',87.62],['呼和浩特',111.75],['香港',114.17,'Asia/Hong_Kong'],['澳门',113.54,'Asia/Macau'],['台北',121.56,'Asia/Taipei'],['新加坡',103.85,'Asia/Singapore'],['吉隆坡',101.69,'Asia/Kuala_Lumpur'],['东京',139.69,'Asia/Tokyo'],['首尔',126.98,'Asia/Seoul'],['曼谷',100.5,'Asia/Bangkok'],['伦敦',-0.13,'Europe/London'],['巴黎',2.35,'Europe/Paris'],['纽约',-74.01,'America/New_York'],['芝加哥',-87.63,'America/Chicago'],['洛杉矶',-118.24,'America/Los_Angeles'],['旧金山',-122.42,'America/Los_Angeles'],['温哥华',-123.12,'America/Vancouver'],['多伦多',-79.38,'America/Toronto'],['悉尼',151.21,'Australia/Sydney']];
