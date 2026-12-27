@@ -1,0 +1,30 @@
+# 密钥、凭证与环境变量
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*token*
+
+# 访客留言数据（本地缓存、导出、数据库）
+comments.json
+*comments*.json
+*guestbook*.json
+*messages*.json
+*.sqlite
+*.sqlite3
+*.db
+data/
+
+# 依赖、构建产物与临时探针
+node_modules/
+dist/
+dist-*/
+site-dist/
+.wrangler/
+_probes/
+*.log

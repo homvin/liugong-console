@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google AdSense 网站拥有权验证 / 广告脚本 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3456614393796944"
+crossorigin="anonymous"></script>
+<title>Visitor Notes · Six Palaces Console</title>
+<meta name="description" content="Visitor notes from Six Palaces Console — short, honest reflections left by people from different places. Read, write, and keep the conversation gentle.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Six Palaces Console">
+<meta property="og:title" content="Visitor Notes · Six Palaces Console">
+<meta property="og:description" content="Short, honest reflections left by people from different places. Read, write, and keep the conversation gentle.">
+<meta property="og:url" content="https://www.parapluiegroup.com/notes">
+<meta property="og:image" content="https://www.parapluiegroup.com/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Visitor Notes · Six Palaces Console">
+<meta name="twitter:description" content="Short, honest reflections left by people from different places.">
+<meta name="twitter:image" content="https://www.parapluiegroup.com/og-cover.png">
+<link rel="canonical" href="https://www.parapluiegroup.com/notes">
+<!--
+  六宫观象台 · 访客留言页(单文件,离线可开,可商用)
+  视觉语言与《六宫观象台》主页一致:深色仪表盘 / 等宽排版 / 青绿点缀 / 细线面板。
+  登录与留言规则移植自观象主站 sixpalaces-site(functions/api/[[route]].js + public/index.html):
+    邮箱验证码一步登录 / 预览态免码 / 邮箱登录链接 / Google 登录 / 30 天会话 / 昵称自动派生 /
+    2-500 字 / 内容清洗 / 频控(5 条每小时 · 1 条每 20 秒 · 10 分钟重复拦截) /
+    首条与含链接先审后显 / 只能删自己 / 3 人举报自动隐藏 / 管理员审核队列 / 账号删除连带清数据 /
+    同源 CSRF 校验 / 错误码映射 / 邮件故障可绕过登录。
+  双数据层:部署到同域 /api/* 的站点时自动接真实接口;离线或本地打开时降级为
+    「本地预览账号 + 本机留言」,同一套规则在浏览器内照常运行,页面标注 PREVIEW MODE。
+  留言存储沿用 liugong-notes 的 name/text 字段,主页面板跨页同步不受影响。
+  无外部字体 / 音频 / 外链请求;Google 与邮件均为同源 /api 端点,由部署环境决定是否启用。
+  部署欧美站时可重命名为 comments.html,并同步修改主页面 CMT_PAGE。
+-->
+<style>
+:root{
+  --bg:#08090b; --bg2:#06131e; --panel:#0e0f12; --panel2:#0a0b0d;
+  --line:#25282e; --line2:#3a3e46;
+  --text:#cfd2d8; --dim:#6b6f78; --faint:#3f434a; --white:#f4f5f7;
+  --pink:#f0a6c6; --teal:#98e0cf; --ice:#71d1dc; --cyan:#48c8d8;
+  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse 70% 55% at 15% 0%,rgba(72,200,216,.055),transparent 72%),
+    radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.35) 100%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--text);font:14px/1.6 var(--mono);min-height:100vh}
+body.zh{font-family:var(--mono),"PingFang SC","Microsoft YaHei",sans-serif}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--line2)}
+
+/* ---------- header:与主页同一条深色通栏 ---------- */
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border-bottom:1px solid var(--line);padding:10px 18px;background:#0a0b0d}
+.brand b{display:block;font-size:16px;font-weight:800;letter-spacing:1.5px;color:var(--white)}
+.brand span{display:block;font-size:11px;color:var(--dim);letter-spacing:1.3px;margin-top:3px;text-transform:uppercase}
+.htools{display:flex;gap:6px;align-items:center}
+.tbtn{background:rgba(8,9,11,.8);border:1px solid var(--line2);color:var(--text);
+  font:11px/1 var(--mono);letter-spacing:.8px;padding:7px 11px;cursor:pointer;
+  text-decoration:none;display:inline-block;text-transform:uppercase;white-space:nowrap}
+.tbtn:hover{border-color:var(--ice);color:var(--white)}
+.tbtn:focus-visible,.cm-btn:focus-visible,textarea:focus-visible,
+.modal-b input:focus-visible,.modal-b button:focus-visible,.lk:focus-visible{outline:2px solid var(--white);outline-offset:1px}
+
+main{max-width:800px;margin:0 auto;padding:30px 18px 34px}
+
+/* ---------- lead ---------- */
+.lead{margin:0 0 18px}
+.lead-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lead-k{font-size:11px;letter-spacing:1.4px;color:var(--ice);text-transform:uppercase}
+.badge{font-size:11px;letter-spacing:1px;color:var(--teal);border:1px solid rgba(152,224,207,.4);
+  padding:4px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+h1{font-size:24px;font-weight:800;letter-spacing:1.2px;color:var(--white);
+  margin:10px 0 9px;text-transform:uppercase}
+.note{font-size:13px;line-height:1.7;color:var(--dim);max-width:74ch;margin:0;letter-spacing:.2px}
+.rules{font-size:11px;line-height:1.7;color:var(--faint);letter-spacing:.6px;margin:9px 0 0;
+  text-transform:uppercase}
+
+/* ---------- card:主页面板语言 ---------- */
+.card{background:rgba(8,9,11,.88);border:1px solid var(--line2);margin-bottom:12px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 12px;border-bottom:1px solid var(--line2);
+  font-size:11px;font-weight:800;letter-spacing:1.1px;color:var(--white);text-transform:uppercase}
+.hint{font-size:11px;font-weight:400;color:var(--dim);letter-spacing:1px;font-variant-numeric:tabular-nums}
+.hint.over{color:var(--pink)}
+.card-b{padding:12px}
+textarea{width:100%;min-height:6.5em;resize:vertical;background:#0e0f12;color:var(--text);
+  border:1px solid var(--line2);font:13px/1.65 var(--mono);padding:10px 11px;letter-spacing:.2px}
+textarea::placeholder{color:var(--faint)}
+textarea:disabled{opacity:.5;cursor:default}
+.cm-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;min-height:34px}
+.cm-msg{font-size:12px;color:var(--teal);letter-spacing:.3px;flex:1;min-width:0}
+.cm-msg.err{color:var(--pink)}
+.cm-btn{background:var(--teal);color:#08090b;border:1px solid var(--teal);
+  font:800 12px/1 var(--mono);letter-spacing:.08em;padding:11px 18px;cursor:pointer;
+  text-transform:uppercase;white-space:nowrap}
+.cm-btn:hover:not(.is-locked){background:#b9f0e2;border-color:#b9f0e2}
+.cm-btn.is-locked{opacity:.4;cursor:not-allowed}
+
+/* ---------- 登录态栏 ---------- */
+.authbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  background:rgba(8,9,11,.88);border:1px solid var(--line2);padding:9px 12px;margin-bottom:12px;
+  font-size:11px;letter-spacing:1px;color:var(--dim);text-transform:uppercase}
+.authbar .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.authbar b{color:var(--white);font-weight:600;letter-spacing:.3px;text-transform:none}
+.authbar .acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lk{background:none;border:none;color:var(--ice);font:inherit;font-size:11px;
+  letter-spacing:.8px;text-transform:uppercase;cursor:pointer;padding:0}
+.lk:hover{color:var(--white);text-decoration:underline}
+.lk.danger{color:var(--pink)}
+.mode{color:var(--dim);border:1px solid var(--line2);padding:3px 7px;white-space:nowrap;font-size:10px}
+.mode.live{color:var(--teal);border-color:rgba(152,224,207,.4)}
+
+/* ---------- notes feed ---------- */
+.cm-item{display:grid;grid-template-columns:38px 1fr;gap:10px;
+  border-top:1px solid var(--line);padding:12px 2px}
+.cm-item:first-child{border-top:none}
+.cm-item:hover{background:rgba(113,209,220,.045)}
+.cm-item.is-pending{border-left:2px solid var(--pink);padding-left:10px}
+.cm-n{font-size:11px;color:var(--faint);letter-spacing:1px;font-variant-numeric:tabular-nums;padding-top:2px}
+.cm-meta{display:flex;align-items:baseline;gap:9px;font-size:11px;color:var(--faint);
+  letter-spacing:.6px;margin-bottom:6px;flex-wrap:wrap}
+.cm-meta b{font-size:13px;color:var(--white);font-weight:600;letter-spacing:.3px}
+.cm-tag{color:var(--dim);font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  border:1px solid var(--line2);padding:2px 6px}
+.cm-tag.pending{color:var(--pink);border-color:rgba(240,166,198,.35)}
+.cm-tag.hidden{color:var(--pink);border-color:rgba(240,166,198,.35)}
+.cm-item p{margin:0;font-size:13px;line-height:1.7;color:var(--text);
+  white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:.2px}
+.cm-acts{display:flex;gap:12px;margin-top:7px}
+.cm-acts button{background:none;border:none;color:var(--dim);font:11px var(--mono);
+  letter-spacing:.8px;text-transform:uppercase;cursor:pointer;padding:0}
+.cm-acts button:hover{color:var(--ice)}
+.cm-acts button.del:hover{color:var(--pink)}
+.cm-acts button[disabled]{opacity:.4;cursor:default;text-decoration:none}
+.cm-empty{color:var(--dim);font-size:13px;text-align:center;padding:26px 0;letter-spacing:.5px}
+
+/* ---------- 管理员审核队列 ---------- */
+.adminbox[hidden]{display:none}
+.adminrow{border-top:1px solid var(--line);padding:9px 2px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.adminrow:first-child{border-top:none}
+.adminrow p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.adminrow .cm-acts{margin:0}
+
+/* ---------- 登录模态 ---------- */
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+  background:rgba(4,5,7,.8);padding:16px}
+.modal.open{display:flex}
+.modal-card{width:min(468px,100%);background:#0c0e11;border:1px solid var(--line2);
+  box-shadow:0 18px 60px rgba(0,0,0,.7)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;
+  border-bottom:1px solid var(--line2);font-size:11px;font-weight:800;letter-spacing:1.1px;
+  color:var(--white);text-transform:uppercase}
+.modal-h button{background:none;border:1px solid var(--line2);color:var(--dim);
+  font:inherit;font-size:12px;line-height:1;padding:4px 8px;cursor:pointer}
+.modal-b{padding:15px}
+.modal-b label{display:block;font-size:11px;letter-spacing:.8px;color:var(--ice);
+  text-transform:uppercase;margin-bottom:6px}
+.modal-b input{width:100%;background:#0e0f12;color:var(--white);border:1px solid var(--line2);
+  font:14px var(--mono);padding:10px 11px;letter-spacing:.4px}
+.modal-lead{font-size:12px;line-height:1.65;color:var(--dim);margin:0 0 12px}
+.modal-msg{font-size:12px;line-height:1.5;color:var(--teal);min-height:1.4em;margin:10px 0}
+.modal-msg.err{color:var(--pink)}
+.modal-acts{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.modal-alt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.modal-alt .lk{font-size:11px}
+.lk.reg{color:var(--teal);border:1px solid rgba(152,224,207,.55);padding:6px 11px;letter-spacing:.06em}
+.lk.reg:hover{background:rgba(152,224,207,.12);border-color:var(--teal);text-decoration:none}
+/* 登录模态：多视图切换（验证码 / 密码 / 设置密码 / 重置） */
+.m-pane{display:none}
+.modal-card[data-pane="entry"] .m-pane[data-p="entry"],
+.modal-card[data-pane="code"] .m-pane[data-p="code"],
+.modal-card[data-pane="setpw"] .m-pane[data-p="setpw"],
+.modal-card[data-pane="reset"] .m-pane[data-p="reset"],
+.modal-card[data-pane="reset2"] .m-pane[data-p="reset2"]{display:block}
+.auth-tabs{display:flex;gap:0;border-bottom:1px solid var(--line2);margin:2px 0 12px}
+.atab{flex:1;background:none;border:none;border-bottom:2px solid transparent;color:var(--dim);font:700 12px var(--mono);letter-spacing:.1em;padding:10px 6px;cursor:pointer;text-transform:uppercase}
+.atab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.modal-b input[type=password]{letter-spacing:.05em}
+
+footer{max-width:800px;margin:20px auto 0;border-top:1px solid var(--line);
+  padding:16px 18px 28px;color:var(--dim);font-size:11px;line-height:1.8;
+  letter-spacing:.3px;text-align:center}
+@media(max-width:560px){header{flex-wrap:wrap}main{padding:20px 12px 24px}h1{font-size:17px}.cm-foot{flex-wrap:wrap}}
+/* 新版本提示：页面长时间开着时，检测到服务器已更新就在角落亮一个胶囊（不自动刷新，不打断写留言） */
+.newbuild{position:fixed;left:14px;bottom:14px;z-index:120;display:flex;align-items:center;gap:7px;
+  background:#0c0e11;border:1px solid var(--teal);color:var(--teal);cursor:pointer;
+  font:800 11.5px/1 var(--mono);letter-spacing:.08em;padding:9px 13px;text-transform:uppercase;
+  box-shadow:0 10px 30px rgba(0,0,0,.6);animation:nbIn .35s ease both}
+.newbuild:hover{background:rgba(152,224,207,.12);color:var(--white)}
+.newbuild i{display:block;width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
+@keyframes nbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- 数据监控看板（管理员可见） ---------- */
+.monbox[hidden]{display:none}
+.mon-card{margin-bottom:0}
+.mon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:620px){.mon-grid{grid-template-columns:1fr}}
+.mon-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+.mon-kpi{background:rgba(10,11,13,.9);padding:12px 11px;min-height:70px}
+.mon-kpi .k{font-size:11px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
+.mon-kpi .v{font-size:28px;font-weight:800;color:var(--white);line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.mon-kpi .v.teal{color:var(--teal)}
+.mon-kpi .v.pink{color:var(--pink)}
+.mon-kpi .foot{font-size:11px;color:var(--faint);margin-top:2px}
+.mon-langrow{font-size:12px;color:var(--dim);padding-top:11px;margin-top:11px;border-top:1px solid var(--line)}
+.mon-langrow b{color:var(--text);font-weight:600}
+.mon-trend{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:8px}
+.mon-tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.mon-tbars{display:flex;align-items:flex-end;gap:2px;height:96px;width:100%;justify-content:center}
+.mon-tbar{width:12px;min-height:2px;background:var(--teal);opacity:.85;border-radius:2px 2px 0 0}
+.mon-tbar.u{background:var(--ice);opacity:.6}
+.mon-tlab{font-size:9px;color:var(--dim);white-space:nowrap}
+.mon-legend{display:flex;gap:14px;font-size:11px;color:var(--dim);padding-top:10px}
+.mon-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.mon-head-act{display:flex;gap:10px;align-items:center}
+.mon-head-act .lk{font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <b id="brand">SIX PALACES CONSOLE</b>
+    <span id="sub">VISITOR NOTES MODULE</span>
+  </div>
+  <div class="htools">
+    <a class="tbtn" id="backBtn" href="/">← Console</a>
+    <button class="tbtn" id="langBtn" type="button">中文</button>
+  </div>
+</header>
+<main>
+  <section class="lead">
+    <div class="lead-h">
+      <span class="lead-k" id="lead">// MODULE · VISITOR NOTES</span>
+      <span class="badge" id="noteStat">00 NOTES</span>
+    </div>
+    <h1 id="h1">Visitor Notes</h1>
+    <p class="note" id="note"></p>
+    <p class="rules" id="rules"></p>
+  </section>
+
+  <div class="authbar" id="authBar"></div>
+
+  <section class="card">
+    <div class="card-h"><span id="taLabel">YOUR NOTE</span><span class="hint" id="cnt">0 / 500</span></div>
+    <div class="card-b">
+      <textarea id="ta" maxlength="500" placeholder=""></textarea>
+      <div class="cm-foot">
+        <div class="cm-msg" id="msg"></div>
+        <button class="cm-btn is-locked" id="post" type="button">Post note</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card monbox" id="monBox" hidden>
+    <div class="card-h">
+      <span id="monHead">DATA MONITOR</span>
+      <span class="mon-head-act"><span class="hint" id="monStamp"></span><button class="lk" type="button" id="monRefresh">↻ REFRESH</button></span>
+    </div>
+    <div class="card-b">
+      <div class="mon-grid">
+        <section class="card mon-card">
+          <div class="card-h"><span id="monCmHead">COMMENTS</span><span class="hint" id="monCmHint"></span></div>
+          <div class="card-b"><div class="mon-kpis" id="monCmKpis"></div></div>
+        </section>
+        <section class="card mon-card">
+          <div class="card-h"><span id="monUsHead">USERS</span><span class="hint" id="monUsHint"></span></div>
+          <div class="card-b"><div class="mon-kpis" id="monUsKpis"></div><div class="mon-langrow" id="monLangRow"></div></div>
+        </section>
+        <section class="card mon-card">
+          <div class="card-h"><span id="monAcHead">ACTIVITY</span><span class="hint" id="monAcHint"></span></div>
+          <div class="card-b"><div class="mon-kpis" id="monAcKpis"></div></div>
+        </section>
+        <section class="card mon-card">
+          <div class="card-h"><span id="monSuHead">SUBSCRIPTIONS</span><span class="hint" id="monSuHint"></span></div>
+          <div class="card-b"><div class="mon-kpis" id="monSuKpis"></div></div>
+        </section>
+        <section class="card mon-card" style="grid-column:1/-1">
+          <div class="card-h"><span id="monTrHead">7-DAY TREND</span><span class="hint">UTC</span></div>
+          <div class="card-b">
+            <div class="mon-trend" id="monTrend"></div>
+            <div class="mon-legend">
+              <span><i style="background:var(--teal)"></i><span id="monLgCm">Comments</span></span>
+              <span><i style="background:var(--ice)"></i><span id="monLgUs">Users</span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="card adminbox" id="adminBox" hidden>
+    <div class="card-h"><span id="adminHead">MODERATION QUEUE</span><span class="hint" id="adminStat"></span></div>
+    <div class="card-b" id="adminList"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><span id="listHead">NOTES FEED</span><span class="hint" id="listStat">00 NOTES</span></div>
+    <div class="card-b" id="cm-list"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card" id="modalCard" data-pane="entry">
+    <div class="modal-h"><span id="modalTitle">REGISTER / SIGN IN</span><button type="button" id="modalClose">×</button></div>
+    <div class="modal-b">
+      <div class="m-pane" data-p="entry">
+        <p class="modal-lead" id="modalLead"></p>
+        <div class="auth-tabs">
+          <button class="atab active" type="button" data-tab="code" id="tabCode">EMAIL CODE</button>
+          <button class="atab" type="button" data-tab="pw" id="tabPw">PASSWORD</button>
+        </div>
+        <div class="tabpane on" data-tp="code">
+          <label for="authEmail" id="emailLabel">EMAIL ADDRESS</label>
+          <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com">
+          <div class="modal-msg" id="modalMsg"></div>
+          <div class="modal-acts">
+            <button class="cm-btn" type="button" id="authSend">SEND CODE</button>
+            <button class="lk" type="button" id="authGoogle">CONTINUE WITH GOOGLE</button>
+          </div>
+        </div>
+        <div class="tabpane" data-tp="pw">
+          <label for="pwEmail" id="pwEmailLabel">EMAIL ADDRESS</label>
+          <input type="email" id="pwEmail" autocomplete="email" placeholder="you@example.com">
+          <label for="pwInput" id="pwInputLabel">PASSWORD</label>
+          <input type="password" id="pwInput" autocomplete="current-password" placeholder="••••••••">
+          <div class="modal-msg" id="pwMsg"></div>
+          <div class="modal-acts">
+            <button class="cm-btn" type="button" id="pwLogin">SIGN IN</button>
+            <button class="lk" type="button" id="pwForgot">FORGOT PASSWORD?</button>
+          </div>
+        </div>
+      </div>
+      <div class="m-pane" data-p="code">
+        <p class="modal-lead" id="modalLead2"></p>
+        <label for="authCode" id="codeLabel">6-DIGIT CODE</label>
+        <input type="text" id="authCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+        <div class="modal-msg" id="modalMsg2"></div>
+        <div class="modal-acts"><button class="cm-btn" type="button" id="authVerify">VERIFY</button></div>
+      </div>
+      <div class="m-pane" data-p="setpw">
+        <p class="modal-lead" id="setpwLead"></p>
+        <div id="oldPwWrap" hidden>
+          <label for="oldPw" id="oldPwLabel">CURRENT PASSWORD</label>
+          <input type="password" id="oldPw" autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <label for="newPw" id="newPwLabel">NEW PASSWORD (8+ CHARACTERS)</label>
+        <input type="password" id="newPw" autocomplete="new-password" placeholder="••••••••">
+        <label for="newPw2" id="newPw2Label">CONFIRM NEW PASSWORD</label>
+        <input type="password" id="newPw2" autocomplete="new-password" placeholder="••••••••">
+        <div class="modal-msg" id="setpwMsg"></div>
+        <div class="modal-acts"><button class="cm-btn" type="button" id="setpwSave">SAVE PASSWORD</button></div>
+      </div>
+      <div class="m-pane" data-p="reset">
+        <p class="modal-lead" id="resetLead"></p>
+        <label for="resetEmail" id="resetEmailLabel">EMAIL ADDRESS</label>
+        <input type="email" id="resetEmail" autocomplete="email" placeholder="you@example.com">
+        <div class="modal-msg" id="resetMsg"></div>
+        <div class="modal-acts"><button class="cm-btn" type="button" id="resetSend">SEND RESET CODE</button></div>
+      </div>
+      <div class="m-pane" data-p="reset2">
+        <p class="modal-lead" id="reset2Lead"></p>
+        <label for="resetCode" id="resetCodeLabel">6-DIGIT RESET CODE</label>
+        <input type="text" id="resetCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+        <label for="resetPw" id="resetPwLabel">NEW PASSWORD (8+ CHARACTERS)</label>
+        <input type="password" id="resetPw" autocomplete="new-password" placeholder="••••••••">
+        <div class="modal-msg" id="reset2Msg"></div>
+        <div class="modal-acts"><button class="cm-btn" type="button" id="resetSave">RESET PASSWORD</button></div>
+      </div>
+      <div class="modal-alt">
+        <button class="lk reg" type="button" id="authRegister">NEW HERE? CREATE ACCOUNT</button>
+        <button class="lk" type="button" id="authLater">CONTINUE WITHOUT SIGNING IN</button>
+        <button class="lk" type="button" id="authBack" hidden>← BACK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   登录 + 留言规则:移植自 sixpalaces-site
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const len=s=>[...s].length;
+/* 昵称:邮箱 @ 前缀派生,最长 24 字符,不可编辑、不存储(后端 autoName 同算法) */
+const autoName=raw=>{
+  const local=String(raw||'').replace(/^mock:/i,'').split('@')[0];
+  const cleaned=[...local].filter(ch=>/[\p{L}\p{N} ._+\-]/u.test(ch)).join('').trim();
+  return [...cleaned].slice(0,24).join('').trim()||'Member';
+};
+/* 内容清洗(后端 cleanBody 同算法) */
+const cleanBody=s=>String(s||'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'')
+  .replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+const fmt=ts=>{if(!ts)return '';const d=new Date(ts),p=n=>String(n).padStart(2,'0');
+  return (d.getMonth()+1)+'-'+p(d.getDate())};
+
+/* ---------- 常量(与后端 [[route]].js 第 8 行一致) ---------- */
+const PAGE='reading',MAX_LEN=500,MIN_LEN=2,REPORT_HIDE_AT=3;
+const KEY_NOTES='liugong-notes',KEY_USER='liugong-preview-user',
+      KEY_REPORTS='liugong-preview-reports',KEY_HIDDEN='liugong-preview-hidden';
+const LANG_KEY='liugong-lang';
+let LANG=(()=>{try{return localStorage.getItem(LANG_KEY)==='zh'?'zh':'en'}catch(e){return 'en'}})();
+let LIM=MAX_LEN,MIN=MIN_LEN,me=null,apiMode=false,mockMode=false,busy=false,hasPw=false,authTab='code';
+let localNotes=[],previewReports={},previewHidden={},server=[];
+try{localNotes=JSON.parse(localStorage.getItem(KEY_NOTES)||'[]')}catch(e){}
+try{previewReports=JSON.parse(localStorage.getItem(KEY_REPORTS)||'{}')}catch(e){}
+try{previewHidden=JSON.parse(localStorage.getItem(KEY_HIDDEN)||'{}')}catch(e){}
+const saveNotes=()=>{try{localStorage.setItem(KEY_NOTES,JSON.stringify(localNotes.slice(0,50)))}catch(e){}};
+const saveReports=()=>{try{localStorage.setItem(KEY_REPORTS,JSON.stringify(previewReports))}catch(e){}};
+const saveHidden=()=>{try{localStorage.setItem(KEY_HIDDEN,JSON.stringify(previewHidden))}catch(e){}};
+/* 预览态无需验证码(与主站 MOCK_AUTH=1 语义一致) */
+const noCode=()=>!apiMode||mockMode;
+/* 有真实后端但不发验证码 → 测试版；无后端 → 纯本地预览 */
+const testBuild=()=>apiMode&&mockMode;
+const leadText=U=>testBuild()?U.modalLeadTest:(noCode()?U.modalLeadMock:U.modalLead);
+
+/* ---------- 文案 ---------- */
+const UI={
+en:{docLang:'en',brand:'SIX PALACES CONSOLE',sub:'Visitor notes module',
+  lead:'// MODULE · VISITOR NOTES',listHead:'NOTES FEED',unit:'NOTES',h1:'Visitor Notes',
+  note:'Short reflections left by visitors on the Six Palaces Console. Sign in to leave one. Nothing here is a prediction or a claim — just people writing things down.',
+  rules:'SIGN IN TO POST · 2–500 CHARS · FIRST NOTE REVIEWED · 3 REPORTS HIDE · DELETE YOUR OWN',
+  ph:'Write a note…',post:'Post note',label:'YOUR NOTE',back:'← Console',lang:'中文',
+  signIn:'Sign in / register',signOut:'Sign out',delAcct:'Delete account',signedInAs:'Signed in as',
+  guestOnly:'Sign in to leave a note',lockedTitle:'Please sign in to leave a note.',
+  modePreview:'PREVIEW MODE',modeLive:'LIVE',modeTest:'TEST BUILD',adminHead:'MODERATION QUEUE',
+  awaiting:'AWAITING REVIEW',hidden:'HIDDEN',del:'DELETE',report:'REPORT',reported:'REPORTED',
+  approve:'APPROVE',nothing:'Nothing waiting.',reportsUnit:'REPORTS',
+  postedOk:'Posted.',postedPend:'Thank you. Your first notes are reviewed before they appear.',
+  previewPosted:'Preview mode — your note is kept in this browser only.',
+  loadFail:'Notes could not be loaded right now.',retry:'RETRY',empty:'No notes yet. Be the first to write one.',
+  confirmDel:'Delete this note?',confirmAcct:'Delete your account and all your notes? This cannot be undone.',
+  modalTitle:'REGISTER / SIGN IN',
+  modalLead:'Sign in with an email code, or with a password you set. New here? We create your account automatically.',
+  modalLeadMock:'Preview mode: no email code is needed right now. Any address will let you in.',
+  modalLeadTest:'Test build: no email code is needed. Any address signs you in.',
+  emailLabel:'EMAIL ADDRESS',codeLabel:'6-DIGIT CODE',send:'SEND CODE',cont:'CONTINUE',verify:'VERIFY',
+  google:'CONTINUE WITH GOOGLE',later:'CONTINUE WITHOUT SIGNING IN',close:'CLOSE',backStep:'← BACK',
+  register:'NEW HERE? CREATE ACCOUNT',regHint:'New here? Enter your email and we will create your account automatically.',
+  lead2:'Check your inbox. The code expires in 10 minutes.',
+  sending:'Sending your code…',signing:'Signing you in…',codeSent:'Check your inbox. The code expires in 10 minutes.',
+  checking:'Checking…',mailDown:'Email delivery is not set up yet. Sign-in is unavailable right now; you can carry on without it.',
+  tabCode:'EMAIL CODE',tabPw:'PASSWORD',pwEmailLabel:'EMAIL ADDRESS',pwInputLabel:'PASSWORD',
+  pwSignIn:'SIGN IN',forgot:'FORGOT PASSWORD?',checkingPw:'Checking…',
+  setpwLeadAdd:'Choose a password so you can sign in without a code next time.',
+  setpwLeadChange:'Choose a new password for your account.',
+  oldPwLabel:'CURRENT PASSWORD',newPwLabel:'NEW PASSWORD (8+ CHARACTERS)',newPw2Label:'CONFIRM NEW PASSWORD',
+  setpwSave:'SAVE PASSWORD',saving:'Saving…',setpwDone:'Password saved.',
+  weak:'Use at least 8 characters.',mismatch:'The two passwords do not match.',
+  resetLead:'Enter your email and we will send a reset code.',resetEmailLabel:'EMAIL ADDRESS',
+  resetSend:'SEND RESET CODE',resetSent:'Check your inbox. The reset code expires in 30 minutes.',
+  reset2Lead:'Enter the reset code and your new password.',resetCodeLabel:'6-DIGIT RESET CODE',
+  resetPwLabel:'NEW PASSWORD (8+ CHARACTERS)',resetSave:'RESET PASSWORD',resetDone:'Password reset. You are signed in.',
+  /* 数据监控看板 */
+  monHead:'DATA MONITOR',monCm:'COMMENTS',monUs:'USERS',monAc:'ACTIVITY',monSu:'SUBSCRIPTIONS',monTr:'7-DAY TREND',
+  monTotal:'Total',monToday:'Today',monPending:'Pending',monApproved:'Approved',monHidden:'Hidden',monReports:'Reports',
+  monActive:'Active',monMonthly:'Monthly',monYearly:'Yearly',monActiveSess:'Active sessions',monNewSess:'New today',
+  monLangs:'Language mix',monLgCm:'Comments',monLgUs:'Users',monRefresh:'↻ REFRESH',
+  cmHint:'all time',usHint:'registered',acHint:'last 30 days',suHint:'all time',
+  stampPrefix:'Updated ',monEmpty:'No data yet.',monFail:'Data could not be loaded.',
+  foot:'For cultural interest and self-reflection. Readings describe tendencies, not certainties, and are not advice of any kind. Notes are the words of their authors. Signing in keeps your email address and notes on the server; you can delete your account and all your notes at any time. In preview mode nothing leaves this browser.',
+  sample:[
+   {name:'Mira',text:'Found this through a friend — the slow motion of the ring is strangely calming. Bookmarked.'},
+   {name:'Jonas',text:'Feels like an old instrument rebuilt for the browser. I keep it open on the second monitor.'},
+   {name:'Ava',text:'I like that it never claims to know anything. It sketches a tendency and leaves the thinking to you.'},
+   {name:'Theo',text:'Using it as a two-minute morning reflection. One page, then the day starts.'},
+   {name:'Ren',text:'The pacing and typography make it feel authored, not generated. Respect.'},
+   {name:'Claire',text:'Shared it with my sister; we compare notes at the end of each week.'},
+   {name:'Sam',text:'A quiet little corner of the web. Please keep it ad-free.'}]},
+zh:{docLang:'zh',brand:'六宫观象台',sub:'访客留言 · 子页',
+  lead:'// 子页 · 访客留言',listHead:'留言记录',unit:'条留言',h1:'访客留言',
+  note:'访客在《六宫观象台》留下的短感。登录后即可写下一句。这里没有断言与预测,只有一些人认真写下的句子。',
+  rules:'登录后留言 · 2–500 字 · 首条先审 · 3 人举报隐藏 · 可删自己的',
+  ph:'写点什么……',post:'写下留言',label:'你的留言',back:'← 返回观象台',lang:'EN',
+  signIn:'登录 / 注册',signOut:'退出登录',delAcct:'删除账号',signedInAs:'当前登录',
+  guestOnly:'登录后才能留言',lockedTitle:'请先登录再留言。',
+  modePreview:'预览模式',modeLive:'正式站点',modeTest:'测试版',adminHead:'审核队列',
+  awaiting:'待审核',hidden:'已隐藏',del:'删除',report:'举报',reported:'已举报',
+  approve:'通过',nothing:'暂无待审。',reportsUnit:'人举报',
+  postedOk:'已发布。',postedPend:'谢谢。首次留言会先经过审核再显示。',
+  previewPosted:'预览模式——留言只保存在本机浏览器中。',
+  loadFail:'留言暂时读取失败。',retry:'重试',empty:'还没有留言。写下第一条吧。',
+  confirmDel:'删除这条留言?',confirmAcct:'删除账号及全部留言?此操作不可撤销。',
+  modalTitle:'登录 / 注册',
+  modalLead:'可用邮箱验证码登录,也可用你设置的密码登录。第一次来?账号会自动创建。',
+  modalLeadMock:'预览模式:暂时不需要邮箱验证码,任意邮箱都能进入。',
+  modalLeadTest:'测试版:暂不发验证码,任意邮箱都能进入。',
+  emailLabel:'邮箱地址',codeLabel:'6 位验证码',send:'发送验证码',cont:'继续',verify:'验证',
+  google:'使用 GOOGLE 继续',later:'暂不登录,继续浏览',close:'关闭',backStep:'← 返回',
+  register:'新用户注册',regHint:'第一次来?填邮箱收验证码,账号会自动创建,不用另外注册。',
+  lead2:'请查收邮箱,验证码 10 分钟内有效。',
+  sending:'正在发送验证码……',signing:'正在登录……',codeSent:'请查收邮箱,验证码 10 分钟内有效。',
+  checking:'正在核验……',mailDown:'邮件服务尚未配置,暂时无法登录;你可以选择不登录继续浏览。',
+  tabCode:'邮箱验证码',tabPw:'密码登录',pwEmailLabel:'邮箱地址',pwInputLabel:'密码',
+  pwSignIn:'登录',forgot:'忘记密码?',checkingPw:'正在登录…',
+  setpwLeadAdd:'设置一个密码,下次不用验证码也能登录。',
+  setpwLeadChange:'为你的账号设置一个新密码。',
+  oldPwLabel:'当前密码',newPwLabel:'新密码(至少 8 位)',newPw2Label:'确认新密码',
+  setpwSave:'保存密码',saving:'正在保存…',setpwDone:'密码已保存。',
+  weak:'请至少输入 8 位字符。',mismatch:'两次输入的密码不一致。',
+  resetLead:'输入邮箱,我们会发送重置验证码。',resetEmailLabel:'邮箱地址',
+  resetSend:'发送重置码',resetSent:'请查收邮箱。重置码 30 分钟内有效。',
+  reset2Lead:'输入重置码和你的新密码。',resetCodeLabel:'6 位重置码',
+  resetPwLabel:'新密码(至少 8 位)',resetSave:'重置密码',resetDone:'密码已重置,已为你登录。',
+  /* 数据监控看板 */
+  monHead:'数据监控',monCm:'留言数据',monUs:'用户数据',monAc:'访问活跃',monSu:'订阅会员',monTr:'近 7 天趋势',
+  monTotal:'累计',monToday:'今日',monPending:'待审核',monApproved:'已通过',monHidden:'已隐藏',monReports:'举报数',
+  monActive:'生效中',monMonthly:'月付',monYearly:'年付',monActiveSess:'有效会话',monNewSess:'今日新建',
+  monLangs:'语言分布',monLgCm:'留言',monLgUs:'用户',monRefresh:'↻ 刷新',
+  cmHint:'全部',usHint:'注册',acHint:'近 30 天',suHint:'全部',
+  stampPrefix:'更新于 ',monEmpty:'暂无数据。',monFail:'数据暂时读取失败。',
+  foot:'本页仅供文化兴趣与自省之用。内容描述的是倾向而非定论,不构成任何建议。留言均代表留言者本人。登录评论会在服务端保存邮箱与留言,你可随时删除账号及全部留言。预览模式下数据不会离开本机浏览器。',
+  sample:[
+   {name:'Mira',text:'朋友推荐来的——环带缓缓转动有种奇怪的安定感,已经收藏了。'},
+   {name:'Jonas',text:'像一台老仪器被认真重建进了浏览器,我常挂在副屏上。'},
+   {name:'Ava',text:'我喜欢它从不武断,只描出一种倾向,把思考留给人。'},
+   {name:'Theo',text:'拿来当两分钟晨间自省:看一页,然后开始一天。'},
+   {name:'Ren',text:'节奏与排版都看得出用心,不像流水线产物。致敬。'},
+   {name:'Claire',text:'分享给了妹妹,我们每周日对一遍彼此的留言。'},
+   {name:'Sam',text:'网络角落里安静的一页,请一直保持没有广告。'}]}
+};
+/* 错误码映射(对齐主站 COMMENTS_V2_JS 的 ERR 表) */
+const ER={
+en:{login_required:'Please sign in first.',bad_length:'Please write between 2 and 500 characters.',
+  too_many:'Too many attempts. Please wait a little and try again.',duplicate:'You already posted that.',
+  captcha:'Please complete the check and try again.',invalid_email:'Please enter a valid email address.',
+  mail_failed:'We could not send the email. Please try again later.',
+  invalid_or_expired:'This link or code expired, or was already used. Please request a new one.',
+  invalid_code:'That code is not right. Please check it.',forbidden:'Not allowed.',
+  cannot_report:'You cannot report your own note.',no_reports:'You already reported that.',
+  google_not_configured:'Google sign-in is not available yet.',bad_page:'Invalid page.',
+  not_found:'Not found.',server_error:'Something went wrong. Please try again.',
+  invalid_credentials:'Wrong email or password.',weak_password:'Use at least 8 characters.',
+  wrong_old_password:'Your current password is not correct.',not_available:'This option is not available right now.'},
+zh:{login_required:'请先登录。',bad_length:'请输入 2–500 字。',
+  too_many:'操作太频繁,请稍后再试。',duplicate:'这条留言刚发过了。',
+  captcha:'请完成验证后再试。',invalid_email:'请输入有效的邮箱地址。',
+  mail_failed:'邮件暂时发不出去,请稍后再试。',
+  invalid_or_expired:'链接或验证码已过期/已使用,请重新获取。',
+  invalid_code:'验证码不对,请检查。',forbidden:'没有权限。',
+  cannot_report:'不能举报自己的留言。',no_reports:'已经举报过了。',
+  google_not_configured:'Google 登录暂未开放。',bad_page:'页面参数无效。',
+  not_found:'未找到。',server_error:'出了点问题,请重试。',
+  invalid_credentials:'邮箱或密码不对。',weak_password:'请至少输入 8 位字符。',
+  wrong_old_password:'当前密码不正确。',not_available:'该功能暂不可用。'}
+};
+const errText=code=>ER[LANG][code]||ER[LANG].server_error;
+
+/* ---------- 同源 API ---------- */
+function api(path,o){
+  o=o||{};
+  const f={method:o.method||(o.body?'POST':'GET'),credentials:'same-origin',headers:{}};
+  if(o.body){f.headers['Content-Type']='application/json';f.body=JSON.stringify(o.body)}
+  return fetch('/api'+path,f).then(r=>r.json().then(d=>{d.http=r.status;return d})
+    .catch(()=>({ok:false,error:'server_error',http:r.status})))
+    .catch(()=>({ok:false,error:'server_error'}));
+}
+
+/* ---------- 数据适配 ---------- */
+const sampleNotes=()=>UI[LANG].sample.map((c,i)=>({id:'S'+i,name:c.name,text:c.text,
+  status:'approved',ts:0,mine:false,local:false,reports:0}));
+function fromServer(c){return{id:c.id,name:c.name,text:c.body,status:c.status,
+  ts:c.created_at?c.created_at*1000:0,mine:!!c.mine,local:false,reports:0}}
+function allNotes(){return apiMode?server:
+  localNotes.concat(sampleNotes()).filter(c=>!previewHidden[String(c.id)])}
+function previewUser(){try{return JSON.parse(localStorage.getItem(KEY_USER)||'null')}catch(e){return null}}
+function setPreviewUser(u){try{u?localStorage.setItem(KEY_USER,JSON.stringify(u)):localStorage.removeItem(KEY_USER)}catch(e){}}
+function noteById(id){
+  const all=allNotes();for(let i=0;i<all.length;i++)if(String(all[i].id)===String(id))return all[i];return null}
+
+/* ---------- 本地预览规则层(与后端同判定顺序) ---------- */
+function previewCheck(body){
+  const t=Date.now(),mine=localNotes.filter(c=>c.mine);
+  if(mine.filter(c=>t-c.ts<3600000).length>=5)return 'too_many';       /* 5 条/小时 */
+  if(mine.filter(c=>t-c.ts<20000).length>=1)return 'too_many';          /* 1 条/20 秒 */
+  if(mine.some(c=>t-c.ts<600000&&c.text===body))return 'duplicate';      /* 10 分钟重复 */
+  const urls=(body.match(/https?:\/\/|www\./gi)||[]).length;
+  const approvedBefore=mine.some(c=>c.status==='approved');
+  const status=(me&&me.admin)||(approvedBefore&&urls===0)?'approved':'pending';
+  return {ok:true,status};
+}
+
+/* ---------- 渲染 ---------- */
+function applyStatic(){
+  document.documentElement.lang=UI[LANG].docLang;
+  document.body.classList.toggle('zh',LANG==='zh');
+  $('brand').textContent=UI[LANG].brand;$('sub').textContent=UI[LANG].sub;
+  $('lead').textContent=UI[LANG].lead;$('listHead').textContent=UI[LANG].listHead;
+  $('h1').textContent=UI[LANG].h1;$('note').textContent=UI[LANG].note;
+  $('rules').textContent=UI[LANG].rules;
+  $('taLabel').textContent=UI[LANG].label;$('ta').placeholder=UI[LANG].ph;
+  $('post').textContent=UI[LANG].post;
+  $('backBtn').textContent=UI[LANG].back;$('langBtn').textContent=UI[LANG].lang;
+  $('foot').textContent=UI[LANG].foot;
+  $('adminHead').textContent=UI[LANG].adminHead;
+  /* 数据监控看板静态文案 */
+  const U=UI[LANG];
+  $('monHead').textContent=U.monHead;
+  $('monCmHead').textContent=U.monCm;$('monUsHead').textContent=U.monUs;
+  $('monAcHead').textContent=U.monAc;$('monSuHead').textContent=U.monSu;$('monTrHead').textContent=U.monTr;
+  $('monCmHint').textContent=U.cmHint;$('monUsHint').textContent=U.usHint;
+  $('monAcHint').textContent=U.acHint;$('monSuHint').textContent=U.suHint;
+  $('monLgCm').textContent=U.monLgCm;$('monLgUs').textContent=U.monLgUs;
+  $('monRefresh').textContent=U.monRefresh;
+  $('modalTitle').textContent=UI[LANG].modalTitle;
+  $('modalLead').textContent=leadText(UI[LANG]);
+  $('modalLead2').textContent=UI[LANG].lead2;
+  $('emailLabel').textContent=UI[LANG].emailLabel;$('codeLabel').textContent=UI[LANG].codeLabel;
+  $('authSend').textContent=noCode()?UI[LANG].cont:UI[LANG].send;
+  $('authVerify').textContent=UI[LANG].verify;$('authGoogle').textContent=UI[LANG].google;
+  $('authLater').textContent=UI[LANG].later;$('authBack').textContent=UI[LANG].backStep;
+  $('authRegister').textContent=UI[LANG].register;
+  $('authEmail').placeholder='you@example.com';
+  applyModalTexts();
+}
+function applyModalTexts(){
+  const U=UI[LANG];
+  $('tabCode').textContent=U.tabCode;$('tabPw').textContent=U.tabPw;
+  /* 密码通道仅在真验证码模式下可见；mock/预览态隐藏 */
+  const pwVisible=(apiMode&&!mockMode);
+  $('tabPw').style.display=pwVisible?'':'none';
+  if(!pwVisible&&authTab==='pw')setTab('code');
+  $('pwEmailLabel').textContent=U.pwEmailLabel;$('pwInputLabel').textContent=U.pwInputLabel;
+  $('pwLogin').textContent=U.pwSignIn;$('pwForgot').textContent=U.forgot;
+  $('setpwLead').textContent=hasPw?U.setpwLeadChange:U.setpwLeadAdd;
+  $('oldPwLabel').textContent=U.oldPwLabel;$('newPwLabel').textContent=U.newPwLabel;
+  $('newPw2Label').textContent=U.newPw2Label;$('setpwSave').textContent=U.setpwSave;
+  $('resetLead').textContent=U.resetLead;$('resetEmailLabel').textContent=U.resetEmailLabel;
+  $('resetSend').textContent=U.resetSend;
+  $('reset2Lead').textContent=U.reset2Lead;$('resetCodeLabel').textContent=U.resetCodeLabel;
+  $('resetPwLabel').textContent=U.resetPwLabel;$('resetSave').textContent=U.resetSave;
+  $('oldPwWrap').hidden=!hasPw;
+}
+function renderAuthBar(){
+  const U=UI[LANG],bar=$('authBar');
+  const mode='<span class="mode'+(apiMode?' live':'')+'">'+(testBuild()?U.modeTest:(apiMode?U.modeLive:U.modePreview))+'</span>';
+  if(!me){
+    bar.innerHTML='<span class="who">'+esc(U.guestOnly)+'</span><span class="acts">'+
+      '<button class="lk" type="button" id="barSignIn">'+esc(U.signIn.toUpperCase())+'</button>'+mode+'</span>';
+    $('barSignIn').onclick=()=>openLogin();
+  }else{
+    bar.innerHTML='<span class="who">'+esc(U.signedInAs)+' <b>'+esc(me.email)+'</b>'+
+      ' · <b>'+esc(autoName(me.email))+'</b></span><span class="acts">'+
+      ((apiMode&&!mockMode)?'<button class="lk" type="button" id="barPw">'+esc((hasPw?U.signIn+' · ':'')+U.pwInputLabel.toUpperCase())+'</button>':'')+
+      '<button class="lk" type="button" id="barSignOut">'+esc(U.signOut.toUpperCase())+'</button>'+
+      '<button class="lk danger" type="button" id="barDel">'+esc(U.delAcct.toUpperCase())+'</button>'+mode+'</span>';
+    $('barSignOut').onclick=signout;$('barDel').onclick=deleteAccount;
+    if($('barPw'))$('barPw').onclick=goSetpw;
+  }
+}
+function syncComposer(){
+  const ta=$('ta'),post=$('post'),U=UI[LANG];
+  ta.disabled=!me;
+  ta.placeholder=me?U.ph:U.lockedTitle;
+  const n=len(ta.value),ok=!!me&&n>=MIN&&n<=LIM&&!busy;
+  $('cnt').textContent=n+' / '+LIM;
+  $('cnt').classList.toggle('over',n>LIM);
+  post.classList.toggle('is-locked',!ok);
+  /* 锁定态仍可点击(唤起登录),故不用 aria-disabled,以 data-locked + title 表达 */
+  post.setAttribute('data-locked',String(!ok));
+  post.title=me?'':U.lockedTitle;
+}
+function setMsg(text,isErr){const m=$('msg');m.textContent=text||'';m.classList.toggle('err',!!isErr)}
+function setModalMsg(text,isErr,which){
+  const id=(typeof which==='string')?which:(which?'modalMsg2':'modalMsg');
+  const m=$(id);if(!m)return;m.textContent=text||'';m.classList.toggle('err',!!isErr)}
+function loadList(){
+  const U=UI[LANG],box=$('cm-list');
+  const draw=list=>{
+    const visible=list.filter(c=>c.status!=='hidden');
+    const stat=String(visible.length).padStart(2,'0')+' '+U.unit;
+    $('noteStat').textContent=stat;$('listStat').textContent=stat;
+    if(!visible.length){box.innerHTML='<div class="cm-empty">'+esc(U.empty)+'</div>';return}
+    box.innerHTML=visible.map((c,i)=>{
+      const n=apiMode?0:(previewReports[c.id]||0);
+      const tags=[];
+      if(c.status==='pending')tags.push('<span class="cm-tag pending">'+esc(U.awaiting)+'</span>');
+      if(n>0)tags.push('<span class="cm-tag">'+n+' '+esc(U.reportsUnit)+'</span>');
+      const when=fmt(c.ts)?'<span>'+fmt(c.ts)+'</span>':'';
+      const acts=[];
+      if(me&&(c.mine||me.admin))acts.push('<button class="del" type="button" data-act="del" data-id="'+esc(c.id)+'">'+esc(U.del)+'</button>');
+      if(me&&!c.mine&&!c.local)acts.push('<button type="button" data-act="report" data-id="'+esc(c.id)+'"'+
+        (apiMode&&n?' disabled':'')+'>'+esc(n?U.reported:U.report)+'</button>');
+      return '<div class="cm-item'+(c.status==='pending'?' is-pending':'')+'">'+
+        '<span class="cm-n">'+String(i+1).padStart(3,'0')+'</span><div class="cm-body">'+
+        '<div class="cm-meta"><b>'+esc(c.name)+'</b>'+when+tags.join('')+'</div>'+
+        '<p>'+esc(c.text)+'</p>'+(acts.length?'<div class="cm-acts">'+acts.join('')+'</div>':'')+
+        '</div></div>';
+    }).join('');
+    box.querySelectorAll('button[data-act]').forEach(b=>{
+      b.onclick=()=>{const id=b.getAttribute('data-id');
+        if(b.getAttribute('data-act')==='del')delNote(id);else reportNote(id)};
+    });
+  };
+  if(apiMode){
+    api('/comments?page='+encodeURIComponent(PAGE)).then(d=>{
+      if(!d.ok){box.innerHTML='<div class="cm-empty">'+esc(U.loadFail)+
+        ' <button class="lk" type="button" id="retryBtn">'+esc(U.retry)+'</button></div>';
+        $('retryBtn').onclick=loadList;return}
+      server=(d.comments||[]).map(fromServer);draw(server);
+      /* 列表是异步回来的：管理员队列依赖 server，必须在数据到位后重绘一次 */
+      renderAdmin();
+    });
+  }else draw(allNotes());
+}
+function renderAdmin(){
+  const box=$('adminBox'),U=UI[LANG],mb=$('monBox');
+  if(!me||!me.admin){box.hidden=true;if(mb)mb.hidden=true;return}
+  box.hidden=false;
+  /* 数据监控看板：与审核队列同权限；优先用缓存重绘,无缓存时拉取 */
+  if(mb){
+    mb.hidden=false;
+    if(statsCache)renderMon(statsCache);
+    else if(apiMode)loadMon();
+  }
+  const items=apiMode?server.filter(c=>c.status==='pending'||c.status==='hidden')
+                     :localNotes.filter(c=>c.status==='pending'||c.status==='hidden');
+  $('adminStat').textContent=String(items.length).padStart(2,'0');
+  $('adminList').innerHTML=items.length?items.map(c=>{
+    const tag='<span class="cm-tag '+(c.status==='hidden'?'hidden':'pending')+'">'+
+      esc(c.status==='hidden'?U.hidden:U.awaiting)+'</span>';
+    return '<div class="adminrow"><div><div class="cm-meta"><b>'+esc(c.name)+'</b>'+fmt(c.ts)+tag+'</div>'+
+      '<p>'+esc(c.text)+'</p></div><div class="cm-acts">'+
+      '<button type="button" data-a="approve" data-id="'+esc(c.id)+'">'+esc(U.approve)+'</button>'+
+      '<button class="del" type="button" data-a="delete" data-id="'+esc(c.id)+'">'+esc(U.del)+'</button>'+
+      '</div></div>';
+  }).join(''):'<div class="cm-empty">'+esc(U.nothing)+'</div>';
+  $('adminList').querySelectorAll('button[data-a]').forEach(b=>{
+    b.onclick=()=>adminAction(b.getAttribute('data-id'),b.getAttribute('data-a'))});
+}
+/* ---------- 数据监控看板（复用 /api/admin/stats） ---------- */
+let statsCache=null,monLoading=false,monTimer=null;
+function monKpi(k,v,cls){return '<div class="mon-kpi"><div class="k">'+esc(k)+'</div><div class="v '+(cls||'')+'">'+esc(v)+'</div></div>'}
+function renderMon(d){
+  statsCache=d;
+  const U=UI[LANG];
+  try{$('monStamp').textContent=U.stampPrefix+new Date(d.generated_at).toLocaleTimeString()}catch(e){}
+  const c=d.comments||{},us=d.users||{},a=d.activity||{},s=d.subscriptions||{};
+  $('monCmKpis').innerHTML=monKpi(U.monTotal,c.total,'teal')+monKpi(U.monToday,c.today)+
+    monKpi(U.monPending,c.pending,'pink')+monKpi(U.monApproved,c.approved);
+  $('monUsHint').textContent=U.usHint+' · '+us.total;
+  $('monUsKpis').innerHTML=monKpi(U.monTotal,us.total,'teal')+monKpi(U.monToday,us.today);
+  const langs=us.lang||{},parts=[];
+  Object.keys(langs).forEach(k=>parts.push('<b>'+esc(k)+'</b> '+esc(langs[k])));
+  $('monLangRow').innerHTML='<span>'+esc(U.monLangs)+':</span> '+(parts.join(' · ')||U.monEmpty);
+  $('monAcKpis').innerHTML=monKpi(U.monActiveSess,a.active_sessions,'teal')+monKpi(U.monNewSess,a.today_sessions);
+  $('monSuKpis').innerHTML=monKpi(U.monTotal,s.total,'teal')+monKpi(U.monActive,s.active)+
+    monKpi(U.monMonthly,s.monthly)+monKpi(U.monYearly,s.yearly);
+  const tr=d.trend||[];let max=1;
+  tr.forEach(x=>{max=Math.max(max,x.comments||0,x.users||0)});
+  $('monTrend').innerHTML=tr.map(x=>{
+    const ch=Math.round((x.comments||0)/max*90),uh=Math.round((x.users||0)/max*90);
+    return '<div class="mon-tcol"><div class="mon-tbars">'+
+      '<div class="mon-tbar" style="height:'+Math.max(2,ch)+'px" title="comments '+(x.comments||0)+'"></div>'+
+      '<div class="mon-tbar u" style="height:'+Math.max(2,uh)+'px" title="users '+(x.users||0)+'"></div></div>'+
+      '<div class="mon-tlab">'+esc(String(x.date||'').slice(5))+'</div></div>'
+  }).join('');
+}
+function loadMon(){
+  if(monLoading||!apiMode)return Promise.resolve();
+  monLoading=true;
+  return api('/admin/stats').then(d=>{
+    if(d.ok&&d.comments){renderMon(d)}
+    else if(d.http===401||d.http===403){me=null;renderAuthBar();renderAdmin()}
+    else{$('monStamp').textContent=UI[LANG].monFail}
+  }).catch(()=>{$('monStamp').textContent=UI[LANG].monFail})
+   .then(()=>{monLoading=false});
+}
+function startMonTimer(){
+  if(monTimer)clearInterval(monTimer);
+  monTimer=setInterval(()=>{if(me&&me.admin&&apiMode&&document.visibilityState==='visible')loadMon()},60000);
+}
+/* 预览态每次渲染重读本地存储,保证跨标签/外部写入立即可见 */
+function refreshLocal(){
+  if(apiMode)return;
+  try{
+    localNotes=JSON.parse(localStorage.getItem(KEY_NOTES)||'[]');
+    previewReports=JSON.parse(localStorage.getItem(KEY_REPORTS)||'{}');
+    previewHidden=JSON.parse(localStorage.getItem(KEY_HIDDEN)||'{}');
+  }catch(e){}
+}
+function renderAll(){refreshLocal();applyStatic();renderAuthBar();syncComposer();loadList();renderAdmin();
+  if(statsCache)renderMon(statsCache);
+  if(me&&me.admin&&apiMode)startMonTimer()}
+
+/* ---------- 操作 ---------- */
+async function submit(){
+  if(busy)return;
+  const ta=$('ta'),raw=ta.value,body=cleanBody(raw),n=len(body);
+  if(!me){openLogin();return}
+  if(n<MIN||n>LIM){setMsg(errText('bad_length'),true);return}
+  busy=true;syncComposer();setMsg('');
+  let ok=false,status='approved',error='';
+  if(apiMode){
+    const d=await api('/comments',{body:{page:PAGE,body:body,turnstile:''}});
+    ok=!!d.ok;status=d.status||'approved';error=d.error||'server_error';
+    if(ok){await loadList();}
+  }else{
+    const r=previewCheck(body);
+    if(r.ok){
+      ok=true;status=r.status;
+      localNotes.unshift({id:'L'+Date.now()+Math.random().toString(36).slice(2,6),
+        name:autoName(me.email),text:body,status:status,ts:Date.now(),mine:true,local:true,
+        reports:0,email:me.email});
+      saveNotes();
+    }else error=r;
+  }
+  busy=false;
+  if(ok){
+    ta.value='';setMsg(status==='pending'?UI[LANG].postedPend:
+      (apiMode?UI[LANG].postedOk:UI[LANG].previewPosted));
+    renderAll();
+  }else{
+    setMsg(errText(error),true);
+    if(error==='login_required')openLogin();
+  }
+  syncComposer();
+}
+function delNote(id){
+  if(!confirm(UI[LANG].confirmDel))return;
+  if(apiMode){api('/comments/'+id,{method:'DELETE'}).then(()=>{loadList();renderAdmin()});return}
+  localNotes=localNotes.filter(c=>String(c.id)!==String(id));saveNotes();loadList();renderAdmin();
+}
+function reportNote(id){
+  const c=noteById(id);if(!c||(me&&c.mine)){setMsg(errText('cannot_report'),true);return}
+  if(apiMode){api('/comments/'+id+'/report',{body:{}}).then(d=>{
+    if(d.ok){loadList();renderAdmin()}else setMsg(errText(d.error||'server_error'),true)});return}
+  const k=String(id),n=(previewReports[k]||0)+1;
+  previewReports[k]=n;saveReports();
+  if(n>=REPORT_HIDE_AT&&c.status==='approved'){
+    /* 3 人举报自动隐藏:本地留言改状态,示例留言记入隐藏表 */
+    previewHidden[k]=true;saveHidden();
+    const t=localNotes.find(x=>String(x.id)===k);
+    if(t)t.status='hidden';
+    saveNotes();
+  }
+  loadList();renderAdmin();
+}
+function adminAction(id,action){
+  if(apiMode){api('/admin/comments/'+id,{body:{action:action}}).then(()=>{loadList();renderAdmin()});return}
+  if(action==='delete')localNotes=localNotes.filter(c=>String(c.id)!==String(id));
+  else{const t=localNotes.find(c=>String(c.id)===String(id));if(t)t.status='approved'}
+  saveNotes();loadList();renderAdmin();
+}
+
+/* ---------- 登录 ---------- */
+function setPane(name){
+  $('modalCard').setAttribute('data-pane',name);
+  $('authBack').hidden=(name==='entry');
+  const U=UI[LANG];
+  $('modalTitle').textContent=(name==='setpw')?U.acctTitle:U.modalTitle;
+  /* 注册入口只在未登录的入口/验证码视图出现 */
+  $('authRegister').hidden=!!me||(name!=='entry'&&name!=='code');
+}
+function setTab(tab){
+  authTab=tab;
+  $('tabCode').classList.toggle('active',tab==='code');
+  $('tabPw').classList.toggle('active',tab==='pw');
+  $('modalCard').querySelectorAll('[data-tp]').forEach(p=>p.classList.toggle('on',p.getAttribute('data-tp')===tab));
+  setModalMsg('');setModalMsg('',false,'pwMsg');
+}
+function openLogin(pane){
+  $('authGoogle').style.display='none';  /* 未接 Google 登录，永久隐藏 */
+  $('authSend').textContent=noCode()?UI[LANG].cont:UI[LANG].send;
+  $('authLater').style.display='';
+  ['modalMsg','modalMsg2','pwMsg','setpwMsg','resetMsg','reset2Msg'].forEach(id=>setModalMsg('',false,id));
+  applyModalTexts();
+  setPane(pane||'entry');
+  if(!pane)setTab('code');
+  $('authModal').classList.add('open');
+  setTimeout(()=>{try{$((pane==='setpw')?(hasPw?'oldPw':'newPw'):'authEmail').focus()}catch(e){}},30);
+}
+function closeLogin(){$('authModal').classList.remove('open')}
+function afterLogin(){closeLogin();renderAll()}
+function authBackStep(){
+  const pane=$('modalCard').getAttribute('data-pane');
+  if(pane==='code'||pane==='reset2'){setPane('entry');setTab(pane==='code'?'code':'pw');return}
+  setPane('entry');
+}
+async function sendCode(){
+  const email=$('authEmail').value.trim(),U=UI[LANG];
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254){setModalMsg(errText('invalid_email'),true);return}
+  const b=$('authSend');b.disabled=true;
+  if(!apiMode){
+    setModalMsg(U.signing);
+    const admin=/admin/i.test(email);
+    setPreviewUser({email:email,admin:admin});
+    me={email:email,admin:admin};
+    b.disabled=false;afterLogin();return;
+  }
+  setModalMsg(mockMode?U.signing:U.sending);
+  const d=await api(mockMode?'/auth/mock':'/auth/otp/request',{body:{email:email}});
+  b.disabled=false;
+  if(d.ok&&mockMode){me=null;await boot();afterLogin();return}
+  if(d.ok){setPane('code');$('authBack').hidden=false;
+    $('modalLead2').textContent=U.codeSent;setModalMsg('',false,true);
+    setTimeout(()=>{try{$('authCode').focus()}catch(e){}},30);return}
+  if(d.error==='mail_failed'){setModalMsg(U.mailDown,true);$('authLater').style.display='';return}
+  setModalMsg(d.error==='too_many'?errText('too_many'):d.error==='captcha'?errText('captcha'):
+    errText(d.error||'server_error'),true);
+}
+async function verifyCode(){
+  const email=$('authEmail').value.trim(),code=$('authCode').value.trim(),U=UI[LANG];
+  if(!/^\d{6}$/.test(code)){setModalMsg(errText('invalid_code'),true,true);return}
+  const b=$('authVerify');b.disabled=true;setModalMsg(U.checking,false,true);
+  const d=await api('/auth/otp/verify',{body:{email:email,code:code}});
+  b.disabled=false;
+  if(!d.ok){setModalMsg(errText(d.error||'server_error'),true,true);return}
+  $('authCode').value='';await boot();afterLogin();
+}
+async function pwLogin(){
+  const email=$('pwEmail').value.trim(),pw=$('pwInput').value,U=UI[LANG];
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254){setModalMsg(errText('invalid_email'),true,'pwMsg');return}
+  if(!pw){setModalMsg(U.weak,true,'pwMsg');return}
+  const b=$('pwLogin');b.disabled=true;setModalMsg(U.checkingPw,false,'pwMsg');
+  const d=await api('/auth/password/login',{body:{email:email,password:pw}});
+  b.disabled=false;
+  if(!d.ok){setModalMsg(errText(d.error||'server_error'),true,'pwMsg');return}
+  $('pwInput').value='';await boot();afterLogin();
+}
+function goSetpw(){
+  if(!apiMode||mockMode){setModalMsg(errText('not_available'),true,'pwMsg');return}
+  openLogin('setpw');
+  setModalMsg('',false,'setpwMsg');$('oldPw').value='';$('newPw').value='';$('newPw2').value='';
+  setTimeout(()=>{try{$((hasPw)?'oldPw':'newPw').focus()}catch(e){}},30);
+}
+async function setpwSave(){
+  const U=UI[LANG],np=$('newPw').value,np2=$('newPw2').value;
+  if(np.length<8){setModalMsg(U.weak,true,'setpwMsg');return}
+  if(np!==np2){setModalMsg(U.mismatch,true,'setpwMsg');return}
+  const payload={password:np};
+  if(hasPw)payload.old_password=$('oldPw').value;
+  const b=$('setpwSave');b.disabled=true;setModalMsg(U.saving,false,'setpwMsg');
+  const d=await api('/auth/password/set',{body:payload});
+  b.disabled=false;
+  if(!d.ok){setModalMsg(errText(d.error||'server_error'),true,'setpwMsg');return}
+  hasPw=true;$('newPw').value='';$('newPw2').value='';$('oldPw').value='';
+  closeLogin();setMsg(U.setpwDone);
+}
+function goReset(){
+  setPane('reset');$('resetEmail').value=$('pwEmail').value||'';
+  setModalMsg('',false,'resetMsg');setTimeout(()=>{try{$('resetEmail').focus()}catch(e){}},30);
+}
+async function resetSend(){
+  const U=UI[LANG],email=$('resetEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254){setModalMsg(errText('invalid_email'),true,'resetMsg');return}
+  const b=$('resetSend');b.disabled=true;setModalMsg(U.sending,false,'resetMsg');
+  const d=await api('/auth/password/reset/request',{body:{email:email}});
+  b.disabled=false;
+  if(!d.ok){setModalMsg(d.error==='mail_failed'?U.mailDown:errText(d.error||'server_error'),true,'resetMsg');return}
+  window.__resetEmail=email;
+  setPane('reset2');setModalMsg(U.resetSent,false,'reset2Msg');
+  setTimeout(()=>{try{$('resetCode').focus()}catch(e){}},30);
+}
+async function resetSave(){
+  const U=UI[LANG],code=$('resetCode').value.trim(),pw=$('resetPw').value,email=window.__resetEmail||$('resetEmail').value.trim();
+  if(!/^\d{6}$/.test(code)){setModalMsg(errText('invalid_code'),true,'reset2Msg');return}
+  if(pw.length<8){setModalMsg(U.weak,true,'reset2Msg');return}
+  const b=$('resetSave');b.disabled=true;setModalMsg(U.checking,false,'reset2Msg');
+  const d=await api('/auth/password/reset/verify',{body:{email:email,code:code,password:pw}});
+  b.disabled=false;
+  if(!d.ok){setModalMsg(errText(d.error||'server_error'),true,'reset2Msg');return}
+  $('resetCode').value='';$('resetPw').value='';await boot();afterLogin();
+}
+function googleSignin(){location.href='/api/auth/google/start'}
+function signout(){
+  if(apiMode){api('/auth/logout',{body:{}}).then(()=>{me=null;renderAll()});return}
+  setPreviewUser(null);me=null;renderAll();
+}
+function deleteAccount(){
+  if(!confirm(UI[LANG].confirmAcct))return;
+  if(apiMode){api('/account/delete',{body:{}}).then(()=>{me=null;renderAll()});return}
+  localNotes=localNotes.filter(c=>!c.mine);saveNotes();
+  setPreviewUser(null);me=null;renderAll();
+}
+
+/* ---------- 启动 ---------- */
+async function boot(){
+  /* 先用默认（游客/预览）态同步渲染骨架：避免 /me 往返慢或挂起时首屏空白、计数停在写死的 00 NOTES。
+     /me 回来后再按真实登录态重绘一次（下方 renderAll）。点击语言按钮走同一 renderAll 路径，故两态一致。 */
+  renderAll();
+  const d=await api('/me');
+  if(d.ok&&d.user!==undefined&&d.limits){
+    apiMode=true;mockMode=!!d.mock;me=d.user;hasPw=!!d.hasPassword;
+    LIM=d.limits.max||MAX_LEN;MIN=d.limits.min||MIN_LEN;
+    $('ta').maxLength=LIM;
+  }else{
+    apiMode=false;mockMode=false;
+    LIM=MAX_LEN;MIN=MIN_LEN;$('ta').maxLength=LIM;
+    const u=previewUser();me=u?{email:u.email,admin:!!u.admin}:null;
+  }
+  /* 邮箱登录链接回调 */
+  const lm=(location.search||'').match(/[?&]login=([\w-]+)/);
+  if(lm&&apiMode){
+    const v=await api('/auth/email/verify',{body:{token:lm[1]}});
+    history.replaceState(null,'',location.pathname+'#notes');
+    if(v.ok){const r=await api('/me');me=r.user||null}
+  }
+  renderAll();
+}
+
+/* ---------- 事件绑定 ---------- */
+$('ta').addEventListener('input',syncComposer);
+$('ta').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();submit()}});
+$('post').addEventListener('click',submit);
+$('monRefresh').addEventListener('click',()=>{loadMon()});
+$('langBtn').addEventListener('click',()=>{
+  LANG=LANG==='en'?'zh':'en';
+  try{localStorage.setItem(LANG_KEY,LANG)}catch(e){}
+  renderAll();setMsg('');
+});
+$('modalClose').onclick=closeLogin;
+$('authLater').onclick=closeLogin;
+$('authRegister').onclick=()=>{
+  setPane('entry');setTab('code');applyModalTexts();
+  setModalMsg(UI[LANG].regHint);
+  setTimeout(()=>{try{$('authEmail').focus()}catch(e){}},30);
+};
+$('authSend').onclick=sendCode;
+$('authVerify').onclick=verifyCode;
+$('tabCode').onclick=()=>setTab('code');
+$('tabPw').onclick=()=>setTab('pw');
+$('pwLogin').onclick=pwLogin;
+$('pwForgot').onclick=goReset;
+$('setpwSave').onclick=setpwSave;
+$('resetSend').onclick=resetSend;
+$('resetSave').onclick=resetSave;
+$('authGoogle').onclick=googleSignin;
+$('authBack').onclick=authBackStep;
+$('authCode').addEventListener('keydown',e=>{if(e.key==='Enter')verifyCode()});
+$('authEmail').addEventListener('keydown',e=>{if(e.key==='Enter')sendCode()});
+$('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')pwLogin()});
+$('resetCode').addEventListener('keydown',e=>{if(e.key==='Enter')resetSave()});
+$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))closeLogin()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin()});
+boot();
+
+/* —— 新版本检测：页面长时间开着时比对服务器返回的页面指纹，变了就提示刷新 ——
+   只提示、不自动刷新，避免打断正在写的内容；file:// 预览与后台标签页不探测。 */
+(function(){
+  if(location.protocol==='file:')return;
+  const cfg=window.__nbProbe||{};
+  const FIRST=cfg.first||8000, MS=cfg.ms||180000;
+  const fp=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return t.length+':'+h};
+  let base=null,shown=false;
+  const probe=async()=>{
+    if(shown||document.visibilityState!=='visible')return;
+    try{
+      const r=await fetch(location.pathname+location.search,{cache:'no-store'});
+      if(!r.ok)return;
+      const tag=fp(await r.text());
+      if(base===null){base=tag;return}
+      if(tag!==base)show();
+    }catch(e){}
+  };
+  function show(){
+    if(shown||document.getElementById('nbBtn'))return;shown=true;
+    const b=document.createElement('button');
+    b.type='button';b.id='nbBtn';b.className='newbuild';
+    b.innerHTML='<i></i>'+(LANG==='zh'?'有新版 · 点击更新':'NEW VERSION · RELOAD');
+    b.onclick=()=>location.reload();
+    document.body.appendChild(b);
+  }
+  setTimeout(probe,FIRST);
+  setInterval(probe,MS);
+})();
+</script>
+</body>
+</html>
