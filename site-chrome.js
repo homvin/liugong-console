@@ -96,19 +96,20 @@
   CSS+='header.sc-head{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:flex-start;min-height:59px;padding:4px 11px;background:#0b0d10;border-bottom:1px solid #262b31;font-family:ui-monospace,Consolas,\'Noto Sans SC\',monospace;font-size:14px;font-weight:400;line-height:1.5;color:#ece6d8;text-align:left;box-sizing:border-box;width:100%;max-width:none;margin:0;position:relative;z-index:5;grid-column:1/-1!important;flex:none}';
   CSS+='header.sc-head *{box-sizing:border-box}';
   CSS+='header.sc-head .s{font-family:"Noto Serif SC","Songti SC",serif}';
-  CSS+='header.sc-head .brand{flex:0 0 auto;min-width:0;max-width:none}';
-  CSS+='header.sc-head .brand h1{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:22px;font-weight:900;line-height:1.5;letter-spacing:3px;color:#fff}';
+  CSS+='header.sc-head .brand{flex:0 0 auto;min-width:0;max-width:none;text-transform:none;letter-spacing:normal;display:block}';
+  CSS+='header.sc-head .brand h1{margin:0;padding:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:22px;font-weight:900;line-height:1.5;letter-spacing:3px;color:#fff;text-transform:none}';
   /* 防各页旧样式（如 notes 的 .brand span{display:block;font-size:11px;text-transform:uppercase}）误伤品牌标题里的中英切换 span */
   CSS+='header.sc-head .brand h1 span{display:inline!important;margin:0!important;padding:0!important;font:inherit!important;font-size:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;line-height:inherit!important;color:inherit!important;text-transform:none!important;border:0!important;background:none!important}';
-  CSS+='header.sc-head .brand .sub{margin:0;font-family:inherit;font-size:11px;font-weight:400;line-height:1.5;letter-spacing:1px;color:#8a929c}';
+  CSS+='header.sc-head .brand .sub{margin:0!important;padding:0!important;font-family:inherit;font-size:11px;font-weight:400;font-style:normal;line-height:1.5;letter-spacing:1px;color:#8a929c;text-transform:none}';
   CSS+='header.sc-head nav{flex:1;display:flex;gap:16px;overflow-x:auto;margin:0;padding:0;border:0;background:none;min-width:0}';
   CSS+='header.sc-head .nv{flex:1;min-width:0;min-height:48px;text-decoration:none;white-space:nowrap;border-bottom:1px solid #262b31;color:inherit;display:block}';
-  CSS+='header.sc-head .nv .k{display:block;font-family:inherit;font-size:11px;font-weight:400;color:#8a929c;overflow:hidden;text-overflow:ellipsis;letter-spacing:normal}';
-  CSS+='header.sc-head .nv .v{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:17px;font-weight:700;color:#a9788a;overflow:hidden;text-overflow:ellipsis;letter-spacing:normal}';
+  /* 防旧页通用类名污染（如 jiangshi 的 .k{background;border;border-radius;padding;text-align:center} 会把导航小标签套成方框）：对 .k/.v 做强制复位 */
+  CSS+='header.sc-head .nv .k{display:block;font-family:inherit;font-size:11px;font-weight:400;font-style:normal;color:#8a929c;overflow:hidden;text-overflow:ellipsis;letter-spacing:normal;background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;cursor:inherit!important;text-align:left!important;text-transform:none!important;line-height:1.5!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important}';
+  CSS+='header.sc-head .nv .v{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:17px;font-weight:700;font-style:normal;color:#a9788a;overflow:hidden;text-overflow:ellipsis;letter-spacing:normal;background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;cursor:inherit!important;text-align:left!important;text-transform:none!important;line-height:1.5!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important}';
   CSS+='header.sc-head .nv.on .k{color:#98e0d0}';
   CSS+='header.sc-head .nv.on .v{color:#fff}';
   CSS+='header.sc-head .nv .rec{color:#fff}';
-  CSS+='header.sc-head .hbtn{height:44px;min-width:44px;padding:0;background:#0b0d10;color:#98e0d0;border:1px solid #30363d;font-family:inherit;font-size:14px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;margin:0;box-sizing:border-box;white-space:nowrap}';
+  CSS+='header.sc-head .hbtn{height:44px;min-width:44px;padding:0;background:#0b0d10;color:#98e0d0;border:1px solid #30363d;border-radius:0;font-family:inherit;font-size:14px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;margin:0;box-sizing:border-box;white-space:nowrap;letter-spacing:normal;text-transform:none;box-shadow:none;text-align:center;flex:none}';
   CSS+='header.sc-head .hbtn.pink{color:#f0a8c0;padding:0 12px}';
   CSS+='header.sc-head[data-lang="zh"] [lang="en"],footer.sc-foot[data-lang="zh"] [lang="en"]{display:none!important}';
   CSS+='header.sc-head[data-lang="en"] [data-zh],footer.sc-foot[data-lang="en"] [data-zh]{display:none!important}';
