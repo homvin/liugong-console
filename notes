@@ -225,18 +225,10 @@ footer{max-width:800px;margin:20px auto 0;border-top:1px solid var(--line);
 .mon-head-act{display:flex;gap:10px;align-items:center}
 .mon-head-act .lk{font-size:11px}
 </style>
+<script src="site-chrome.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <b id="brand">SIX PALACES CONSOLE</b>
-    <span id="sub">VISITOR NOTES MODULE</span>
-  </div>
-  <div class="htools">
-    <a class="tbtn" id="backBtn" href="/">← Console</a>
-    <button class="tbtn" id="langBtn" type="button">中文</button>
-  </div>
-</header>
+<header id="siteHeader"></header>
 <main>
   <section class="lead">
     <div class="lead-h">
@@ -308,7 +300,7 @@ footer{max-width:800px;margin:20px auto 0;border-top:1px solid var(--line);
     <div class="card-b" id="cm-list"></div>
   </section>
 </main>
-<footer id="foot"></footer>
+<footer id="siteFooter"></footer>
 
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card" id="modalCard" data-pane="entry">
@@ -410,7 +402,7 @@ const PAGE='reading',MAX_LEN=500,MIN_LEN=2,REPORT_HIDE_AT=3;
 const KEY_NOTES='liugong-notes',KEY_USER='liugong-preview-user',
       KEY_REPORTS='liugong-preview-reports',KEY_HIDDEN='liugong-preview-hidden';
 const LANG_KEY='liugong-lang';
-let LANG=(()=>{try{return localStorage.getItem(LANG_KEY)==='zh'?'zh':'en'}catch(e){return 'en'}})();
+let LANG=(()=>{try{var v=localStorage.getItem(LANG_KEY);if(v==='zh'||v==='en')return v}catch(e){}return ((navigator.language||'').toLowerCase().indexOf('zh')===0)?'zh':'en'})();
 let LIM=MAX_LEN,MIN=MIN_LEN,me=null,apiMode=false,mockMode=false,busy=false,hasPw=false,authTab='code';
 let localNotes=[],previewReports={},previewHidden={},server=[];
 try{localNotes=JSON.parse(localStorage.getItem(KEY_NOTES)||'[]')}catch(e){}
@@ -595,14 +587,13 @@ function previewCheck(body){
 function applyStatic(){
   document.documentElement.lang=UI[LANG].docLang;
   document.body.classList.toggle('zh',LANG==='zh');
-  $('brand').textContent=UI[LANG].brand;$('sub').textContent=UI[LANG].sub;
+  /* 顶栏品牌/返回/语言按钮已由全站 site-chrome.js 统一渲染，此处不再改写 */
   $('lead').textContent=UI[LANG].lead;$('listHead').textContent=UI[LANG].listHead;
   $('h1').textContent=UI[LANG].h1;$('note').textContent=UI[LANG].note;
   $('rules').textContent=UI[LANG].rules;
   $('taLabel').textContent=UI[LANG].label;$('ta').placeholder=UI[LANG].ph;
   $('post').textContent=UI[LANG].post;
-  $('backBtn').textContent=UI[LANG].back;$('langBtn').textContent=UI[LANG].lang;
-  $('foot').textContent=UI[LANG].foot;
+  /* 页脚已统一为全站组件，文案见表尾两行（不再写 #foot） */
   $('adminHead').textContent=UI[LANG].adminHead;
   /* 数据监控看板静态文案 */
   const U=UI[LANG];
@@ -1015,11 +1006,11 @@ $('ta').addEventListener('input',syncComposer);
 $('ta').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();submit()}});
 $('post').addEventListener('click',submit);
 $('monRefresh').addEventListener('click',()=>{loadMon()});
-$('langBtn').addEventListener('click',()=>{
-  LANG=LANG==='en'?'zh':'en';
-  try{localStorage.setItem(LANG_KEY,LANG)}catch(e){}
-  renderAll();setMsg('');
-});
+function setLang(l){LANG=(l==='zh')?'zh':'en';try{localStorage.setItem(LANG_KEY,LANG)}catch(e){}renderAll();setMsg('');if(window.SiteChrome)window.SiteChrome.setLang(LANG)}
+/* 顶栏语言切换：全站 SiteChrome 驱动，切完回调本页 setLang；初始把本页语言回写顶栏 */
+if(window.SiteChrome){window.SiteChrome.onSwitch=function(l){if(l!==LANG)setLang(l)};window.SiteChrome.setLang(LANG)}
+/* 顶栏「登录 / 注册」按钮调用本页登录模态 */
+try{window.openLogin=openLogin}catch(e){}
 $('modalClose').onclick=closeLogin;
 $('authLater').onclick=closeLogin;
 $('authRegister').onclick=()=>{

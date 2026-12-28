@@ -23,7 +23,7 @@ crossorigin="anonymous"></script>
 <meta property="og:site_name" content="Six Palaces Console">
 <meta property="og:title" content="六宫观象台 · Six Palaces Console">
 <meta property="og:description" content="A traditional Chinese counting board for slowing down and reflecting. For cultural reference only.">
-<meta property="og:url" content="https://www.parapluiegroup.com/">
+<meta property="og:url" content="https://www.parapluiegroup.com/liuren">
 <meta property="og:image" content="https://www.parapluiegroup.com/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,7 +31,8 @@ crossorigin="anonymous"></script>
 <meta name="twitter:title" content="六宫观象台 · Six Palaces Console">
 <meta name="twitter:description" content="A traditional Chinese counting board for slowing down and reflecting.">
 <meta name="twitter:image" content="https://www.parapluiegroup.com/og-cover.png">
-<link rel="canonical" href="https://www.parapluiegroup.com/">
+<link rel="canonical" href="https://www.parapluiegroup.com/liuren">
+<script>try{if(new URLSearchParams(location.search).get('view')==='jiang')location.replace('/jiangshi')}catch(e){}</script>
 <style>
 :root{
   --bg:#08090b; --bg2:#06131e; --panel:#0e0f12; --panel2:#0a0b0d;
@@ -53,6 +54,9 @@ main{display:contents}
 .siteprivacy{opacity:.7;font-size:10px}
 .savehint{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:min(760px,100%);
   padding:5px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);color:var(--text)}
+/* 注册保存提示：不再占页脚格，改为底部悬浮条（页脚已统一为全站组件） */
+#saveHint{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:45;max-width:calc(100vw - 24px);
+  box-shadow:0 10px 34px rgba(0,0,0,.6)}
 .savehint button{background:#13151a;border:1px solid #3a3e46;color:#71d1dc;font:700 11px ui-monospace,Consolas,monospace;
   padding:4px 10px;cursor:pointer;border-radius:4px;white-space:nowrap}
 .savehint button:hover{border-color:#71d1dc}
@@ -446,28 +450,13 @@ body.noscan .stage::after{background:radial-gradient(ellipse at 40% 50%,transpar
 .hsimgv-btns button{padding:10px 4px;font:700 12.5px var(--mono);border-radius:5px;cursor:pointer;white-space:nowrap;border:1px solid #98e0cf;background:none;color:#98e0cf}
 .hsimgv-btns button.hsivdl{background:#98e0cf;color:#08090b}
 </style>
+<script src="site-chrome.js"></script>
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="brand"><h1>六宫观象台</h1><p>SIX PALACES · 农历月日 → 六宫 → 状态脉冲</p></div>
-    <button type="button" class="kpi viewtab on" id="viewHome" aria-pressed="true" aria-label="主页" title="主页 / Home"><span class="k" data-vt="home">主页</span><span class="v" data-vtval="home">主页</span><span class="seg"><i></i></span></button>
-    <button type="button" class="kpi viewtab" id="viewJiang" aria-pressed="false" aria-label="江氏小六壬" title="江氏 / Jiangshi"><span class="k" data-vt="jiang">JIANGSHI</span><span class="v pink" data-vtval="jiang">江氏</span><span class="seg"><i></i></span></button>
-    <button type="button" class="kpi viewtab" id="ziweiBtn" aria-label="紫微斗数" title="紫微斗数 / Ziwei"><span class="k" data-vt="ziwei">紫微斗数</span><span class="v pink" data-vtval="ziwei">紫微</span><span class="seg"><i></i></span></button>
-    <button type="button" class="kpi viewtab" id="baziBtn" aria-label="四柱八字" title="四柱八字 / BaZi"><span class="k" data-vt="bazi">四柱八字</span><span class="v pink" data-vtval="bazi">四柱</span><span class="seg"><i></i></span></button>
-    <div class="kpi"><div class="k">NOTES</div><div class="v" id="k4">00</div><div class="seg"><i></i></div></div>
-    <div class="hact">
-      <button type="button" id="langBtn"></button>
-      <button type="button" id="authBtn"></button>
-    </div>
-  </header>
+  <header id="siteHeader"></header>
 
   <main id="mainContent">
-  <!-- 江氏小六壬：独立应用，作为第二页嵌入；默认隐藏，点顶部开关无缝切换 -->
-  <div class="jiangview" id="jiangView" hidden>
-    <iframe id="jiangFrame" src="jiangshi.html" title="江氏小六壬观象台" loading="lazy"></iframe>
-  </div>
-
   <div class="stage" id="stageWrap">
     <canvas id="stage"></canvas>
     <div class="ov console">◱ CONSOLE</div>
@@ -525,15 +514,12 @@ body.noscan .stage::after{background:radial-gradient(ellipse at 40% 50%,transpar
   </section>
   </main>
 
-  <footer class="sitefoot">
-    <div class="savehint" id="saveHint" hidden>
-      <span id="saveHintTxt"></span>
-      <button type="button" id="saveHintGo"></button>
-      <button type="button" id="saveHintLater"></button>
-    </div>
-    <div class="siteabout" id="siteAbout"></div>
-    <div class="siteprivacy" id="sitePrivacy"></div>
-  </footer>
+  <div class="savehint" id="saveHint" hidden>
+    <span id="saveHintTxt"></span>
+    <button type="button" id="saveHintGo"></button>
+    <button type="button" id="saveHintLater"></button>
+  </div>
+  <footer id="siteFooter"></footer>
 </div>
 
 <!-- 注册/登录模态（与评论页同一套规则） -->
@@ -803,7 +789,7 @@ function applyLang(){
   const legend=document.getElementById('triLegend');
   if(legend)[...legend.children].forEach((s,i)=>{if(BAGUA[i])s.title=BAGUA[i].name+' · '+FORMS[i].cn});
   if(typeof showAsk==='function')showAsk();
-  put('header .brand h1','brand');put('header .brand p','brandSub');
+  /* 顶栏品牌由 site-chrome.js 统一渲染（自带中英双语），此处不再改写 */
   document.querySelectorAll('.kpi .k').forEach((el,i)=>{
     if(el.closest('.viewtab'))return;  /* 页面开关标签自管，不参与 kpi1-5 编号 */
     el.textContent=L['kpi'+(i+1)][LANG]});
@@ -899,35 +885,37 @@ function applyLang(){
   if(typeof WX!=='undefined'&&WX)WX.setLang();
 }
 (function initHeaderActs(){
-  const lb=document.getElementById('langBtn');
-  if(lb)lb.addEventListener('click',()=>{
-    LANG=LANG==='en'?'zh':'en';
-    try{localStorage.setItem(LANG_KEY,LANG)}catch(e){}
-    applyLang();
-    /* 仅在用户手动切换语言时刷新八卦旁浮层文案（applyLang 本身被 pushEvent 高频调用，不能在里面刷） */
-    if(typeof syncReading==='function')syncReading();
-    if(typeof refreshSaveHint==='function')refreshSaveHint();
-  });
-  const ab=document.getElementById('authBtn');
-  if(ab)ab.addEventListener('click',openAuth);
-  const zb=document.getElementById('ziweiBtn');
-  if(zb)zb.addEventListener('click',()=>{location.href='ziwei.html'});
-  const bb=document.getElementById('baziBtn');
-  if(bb)bb.addEventListener('click',()=>{location.href='bazi.html'});
+  /* 语言切换改由全站顶栏 SiteChrome 驱动：点顶栏 EN/中文 → 回调这里切本页 LANG */
+  if(window.SiteChrome){
+    window.SiteChrome.onSwitch=function(l){
+      LANG=(l==='zh')?'zh':'en';
+      applyLang();
+      /* 仅在用户手动切换语言时刷新八卦旁浮层文案（applyLang 本身被 pushEvent 高频调用，不能在里面刷） */
+      if(typeof syncReading==='function')syncReading();
+      if(typeof refreshSaveHint==='function')refreshSaveHint();
+    };
+  }
+  /* 顶栏「登录 / 注册」在六壬页打开本页的登录模态（其余页默认跳 /notes） */
+  window.openLogin=function(){try{openAuth()}catch(e){}};
   /* 评论页在本标签改了登录态,这里同步刷新按钮文字 */
   addEventListener('storage',e=>{if(!e.key||e.key==='liugong-preview-user')syncAuthBtn()});
 })();
+/* 顶栏挂载完成后回写登录态（site-chrome 挂载后回调） */
+window.__scOnMount=function(){try{syncAuthBtn()}catch(e){}};
 /* 头部注册/登录口:与评论页共用 liugong-preview-user,昵称同样取邮箱 @ 前缀 */
 function syncAuthBtn(){
-  const ab=document.getElementById('authBtn');if(!ab)return;
+  const ab=document.getElementById('scAuthBtn');if(!ab)return;
   /* 部署到带后端的站点后，登录态以后端为准（window.__auth* 由登录模块写入，避免 TDZ 依赖） */
   const u=(window.__authMode==='api')?(window.__authUser||null):authLocalUser();
+  const zh=ab.querySelector('[data-zh]'),en=ab.querySelector('[lang="en"]');
   if(u&&u.email){
-    const nick=String(u.email).replace(/^mock:/i,'').split('@')[0].slice(0,24)||'ME';
-    ab.textContent=nick.toUpperCase();
+    const nick=(String(u.email).replace(/^mock:/i,'').split('@')[0].slice(0,24)||'ME').toUpperCase();
+    if(zh)zh.textContent=nick;
+    if(en)en.textContent=nick;
     ab.title=TX('Account · visitor notes','账号 · 访客留言');
   }else{
-    ab.textContent=TX('SIGN IN','登录 / 注册');
+    if(zh)zh.textContent='登录 / 注册';
+    if(en)en.textContent='Sign in / Register';
     ab.title=TX('Register or sign in','注册 / 登录');
   }
 }
@@ -2268,69 +2256,7 @@ if(typeof syncReading==='function')syncReading();
   setTimeout(probe,FIRST);
   setInterval(probe,MS);
 })();
-/* ========== 双页切换：主页(六宫) ⇄ 江氏小六壬 ========== */
-(function initViewSwitch(){
-  const home=$('viewHome'),jiang=$('viewJiang'),jv=$('jiangView'),
-        stage=$('stageWrap'),panels=document.querySelector('.panels'),frame=$('jiangFrame');
-  let current='home';
-  function syncLang(){
-    try{const w=frame.contentWindow;if(w&&w.__jiang&&w.__jiang.setLang)w.__jiang.setLang(LANG==='en'?'en':'zh')}catch(e){}
-  }
-  /* 地址标记：江氏页 ?view=jiang，主页干净网址；replaceState 不产生历史记录 */
-  function setUrlView(which){
-    try{
-      const u=new URL(location.href);
-      if(which==='jiang')u.searchParams.set('view','jiang');else u.searchParams.delete('view');
-      history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);
-    }catch(e){}
-  }
-  /* 窄屏(app=height:auto)下 .jiangview 靠 grid 占格、iframe 是 absolute;height:100% 不撑高，
-     父容器会塌成 0 → 整片黑。切到江氏时显式给它「视口 - 顶栏」高度，iframe 才能铺满；
-     桌面下 grid 自动撑满，清掉内联高度交回原布局。 */
-  function fitJiangHeight(){
-    if(!jv||!frame)return;
-    if(window.matchMedia('(max-width:1000px)').matches){
-      const hd=document.querySelector('header');
-      const top=hd?hd.offsetHeight:0;
-      jv.style.height=Math.max(window.innerHeight-top,420)+'px';
-    }else{
-      jv.style.height='';
-    }
-  }
-  /* 由 hidden 转显示时做有限次布局兜底即可；旧版这里无限自我递归，切页越多次累积越多定时器，导致 iframe 越来越卡 */
-  var rzTimer=null;
-  function resizeJiang(){
-    fitJiangHeight();
-    try{const w=frame.contentWindow;if(w)w.dispatchEvent(new Event('resize'))}catch(e){}
-    if(rzTimer)clearTimeout(rzTimer);
-    rzTimer=setTimeout(function(){try{const w=frame.contentWindow;if(w)w.dispatchEvent(new Event('resize'))}catch(e){}
-      rzTimer=setTimeout(function(){try{const w=frame.contentWindow;if(w)w.dispatchEvent(new Event('resize'))}catch(e){}
-        rzTimer=null},160)},160);
-  }
-  window.__setView=function(which){
-    if(which!=='home'&&which!=='jiang')return;
-    current=which;
-    const isHome=which==='home';
-    home.classList.toggle('on',isHome);home.setAttribute('aria-pressed',String(isHome));
-    jiang.classList.toggle('on',!isHome);jiang.setAttribute('aria-pressed',String(!isHome));
-    jv.hidden=isHome;stage.hidden=!isHome;panels.hidden=!isHome;
-    document.title=isHome?'六宫观象台 · Six Palaces':'江氏小六壬 · Jiang Xiao Liu Ren';
-    setUrlView(which);
-    if(isHome){ if(jv)jv.style.height=''; if(typeof resizeAll==='function')setTimeout(resizeAll,30) }
-    else { syncLang();resizeJiang() }
-  };
-  home.addEventListener('click',()=>window.__setView('home'));
-  jiang.addEventListener('click',()=>window.__setView('jiang'));
-  frame.addEventListener('load',()=>{syncLang();resizeJiang()});
-  /* 手机横竖屏 / 窗口尺寸变化时重算江氏高度（当前在江氏视图才需要） */
-  window.addEventListener('resize',function(){if(current==='jiang')resizeJiang()});
-  window.__getView=()=>current;
-  /* 带 ?view=jiang 打开时直接进入江氏页；否则保持首页 */
-  try{if(new URLSearchParams(location.search).get('view')==='jiang')window.__setView('jiang')}catch(e){}
-  /* 顶部语言切换时，江氏页跟随（六宫为主） */
-  const lb=$('langBtn');
-  if(lb)lb.addEventListener('click',()=>setTimeout(syncLang,0));
-})();
+/* 旧「主页 ⇄ 江氏」页内切换(v7.3 移除)：顶栏已全站统一，主页→/、小六壬→/liuren、江氏→/jiangshi 各自独立成页 */
 </script>
 
 <script>
@@ -2633,7 +2559,7 @@ if(typeof syncReading==='function')syncReading();
  }
  /* 语言切换：跟随主页面语言按钮刷新分享 UI（不动原处理器，另挂一个监听） */
  function watchLang(){
-  var lb=$('langBtn');if(lb)lb.addEventListener('click',function(){setTimeout(function(){
+  window.addEventListener('site-lang',function(){setTimeout(function(){
    var b=$('hsBtn');if(b)b.textContent=(zlang()==='zh'?'分享图':'Share image');
    shUI();syncBtn();
   },0)});

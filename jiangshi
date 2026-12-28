@@ -14,7 +14,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;height:100%;background:var(--bg);color:var(--ink);color-scheme:dark;font:13.5px/1.55 var(--mono);overflow:hidden}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr) auto auto;height:100%}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr) auto auto auto;height:100%}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:8px 20px;border-bottom:1px solid var(--dim);background:var(--bg)}
 .brand h1{margin:0;font:700 21px/1.15 var(--mono);letter-spacing:.06em}
 .brand p{margin:2px 0 0;font-size:11.5px;color:var(--mute)}
@@ -164,23 +164,18 @@ tr.me td{color:var(--pk)}tr.yo td{color:var(--ink);font-weight:700}
  .read{grid-column:auto;grid-row:auto;height:auto;padding:12px 16px}.rb{grid-template-columns:1fr 1fr;gap:14px}.rb>:first-child{grid-column:1/-1}
 }
 @media (max-width:520px){.rb{grid-template-columns:1fr}}
-/* 顶部栏（标题+计数KPI+语言切换）与外层六宫主页的开关/KPI/语言重复：视觉隐藏。
-   DOM 保留——起课逻辑仍引用 #k1..#k5、#lzh/#len，语言由外层顶部按钮经 __jiang.setLang 同步。
-   注意：必须保留它占住 .app 的第 1 个 grid 行（用 visibility 而非 display:none），
-   否则 stage/low/read 整体前移一行，会在矮屏下造成 low 与 read 重叠。 */
-.app>.top{visibility:hidden;height:0;min-height:0;line-height:0;padding:0;border:0;overflow:hidden;margin:0}
-/* 独立访问（非 iframe 嵌入）时恢复顶栏，让说明与控制台落在首屏内 */
-body.solo .app>.top{visibility:visible;height:auto;min-height:0;line-height:1.55;padding:8px 20px;border-bottom:1px solid var(--dim);overflow:visible}
-body.solo #cv{height:100%;min-height:0}
-@media (max-width:900px){body.solo #cv{height:clamp(330px,94vw,480px)}}
+/* 顶栏/页脚已统一为全站组件 site-chrome.js：本页不再保留旧 .top，只把 #k1..#k5/#lzh/#len 留在隐藏节点里供脚本写入 */
+#siteHeader{grid-column:1/-1;grid-row:1}
+#siteFooter{grid-column:1/-1;grid-row:5}
+@media (max-width:900px){#siteHeader,#siteFooter{grid-column:auto;grid-row:auto}}
 </style>
+<script src="site-chrome.js"></script>
 </head>
 <body>
 <script>try{var _q=location.search||'',_d=_q.indexOf('dev=1')>=0||(_q.indexOf('prod=1')<0&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname));if(_d)document.body.classList.add('dev');if(window.self===window.top)document.body.classList.add('solo')}catch(e){}</script>
 <div class="app">
- <header class="top"><div class="brand"><h1 data-i="title">六宫观象台 · 江氏小六壬</h1><p data-i="sub"></p></div>
-  <div class="kpis"><div class="kpi"><span data-i="k1"></span><b id="k1">00</b></div><div class="kpi"><span data-i="k2"></span><b id="k2">00</b></div><div class="kpi"><span data-i="k3"></span><b id="k3">00</b></div><div class="kpi"><span data-i="k4"></span><b id="k4">—</b></div><div class="kpi"><span data-i="k5"></span><b id="k5">00</b></div></div>
-  <div class="lang" role="group" aria-label="Language"><button type="button" id="lzh" aria-pressed="true">中文</button><button type="button" id="len" aria-pressed="false">EN</button></div></header>
+ <header id="siteHeader"></header>
+ <div hidden aria-hidden="true"><b id="k1">00</b><b id="k2">00</b><b id="k3">00</b><b id="k4">—</b><b id="k5">00</b><button type="button" id="lzh"></button><button type="button" id="len"></button></div>
  <div class="stage">
   <div class="motion"><span data-i="mot"></span><span id="mot" style="display:contents"></span><button type="button" class="skip" id="skip" data-i="skip" hidden></button><button type="button" class="skip" id="paneBtn" hidden></button></div>
   <canvas id="cv" role="img"></canvas>
@@ -211,6 +206,7 @@ body.solo #cv{height:100%;min-height:0}
    <div><div class="lab" data-i="rl3"></div><div class="rt" id="r3"></div></div>
    <div><div class="lab" data-i="rl4"></div><div class="rt" id="r4"></div></div></div>
   <div class="foot" data-i="foot"></div></section>
+ <footer id="siteFooter"></footer>
 </div>
 <div class="shmodal" id="shModal" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
  <div class="shbox">
@@ -287,7 +283,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.JIAN
 (function(){
 var J=window.JIANG,$=function(i){return document.getElementById(i)};
 var lang='zh';
-try{var sl=localStorage.getItem('jiang-lang');lang=(sl==='zh'||sl==='en')?sl:((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en')}catch(e){}
+try{var sl=localStorage.getItem('liugong-lang');lang=(sl==='zh'||sl==='en')?sl:((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en')}catch(e){}
 var OSR=matchMedia('(prefers-reduced-motion: reduce)').matches,MOTION=OSR?'still':'full',dirty=true;
 try{var sv=localStorage.getItem('jiang-motion');if(sv==='full'||sv==='calm'||sv==='still')MOTION=sv}catch(e){}
 function ampOf(m){return m==='full'?1:(m==='calm'?.4:0)}
@@ -779,8 +775,10 @@ $('skip').addEventListener('click',function(){if(!tl)return;rec.fast=true;tl.t0=
 /* ================= language ================= */
 function refreshProcess(){if(!tl||!rec)return;var tm=Math.min(performance.now()-tl.t0,tl.total);lastStep=-1;stepHL(tm);$('fxt').innerHTML=fxHTML(tm);lastFx=''}
 $('paneBtn').addEventListener('click',function(){showPane(pane==='steps'?'res':'steps')});
-function setLang(l2){lang=l2;try{localStorage.setItem('jiang-lang',l2)}catch(e){}applyStatic();buildSelects();buildTopics();refreshProcess();renderResCard();showPane(pane);if(rec){renderLog();renderTable();renderRead();lastFx='';if(fired.indexOf(7)>=0)$('k4').textContent=rec.pc.found?cardShort(rec.T.card):'—'}else{renderTable();renderRead()}$('rl2').textContent=L().rl2a;try{shUI()}catch(e){};dirty=true}
+function setLang(l2){lang=(l2==='zh')?'zh':'en';try{localStorage.setItem('liugong-lang',lang)}catch(e){}applyStatic();buildSelects();buildTopics();refreshProcess();renderResCard();showPane(pane);if(rec){renderLog();renderTable();renderRead();lastFx='';if(fired.indexOf(7)>=0)$('k4').textContent=rec.pc.found?cardShort(rec.T.card):'—'}else{renderTable();renderRead()}$('rl2').textContent=L().rl2a;try{shUI()}catch(e){};dirty=true}
 $('lzh').addEventListener('click',function(){setLang('zh')});$('len').addEventListener('click',function(){setLang('en')});
+/* 顶栏语言切换：全站 SiteChrome 驱动，切完回调本页 setLang；初始把本页语言回写顶栏 */
+if(window.SiteChrome){window.SiteChrome.onSwitch=function(l){if(l!==lang)setLang(l)};window.SiteChrome.setLang(lang)}
 /* ================= canvas ================= */
 var cv=$('cv'),g=cv.getContext('2d'),W,H,dpr,cx,cy,R,cw,ch,fs,narrow;
 var C={hi:'152,224,207',ice:'244,245,247',mid:'96,141,132',pk:'240,166,198',bl:'47,122,142'},Rx=150,Ry=110;
