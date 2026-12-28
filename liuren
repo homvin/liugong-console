@@ -2578,5 +2578,6 @@ if(typeof syncReading==='function')syncReading();
 })();
 </script>
 
+<script src="jiang-core.js"></script><script src="jiang-mode.js"></script>
 </body>
 </html>

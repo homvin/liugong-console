@@ -60,7 +60,6 @@
   var NAV=[
     {k:'home',   href:'/',        kzh:'主页',     ken:'Home',          vzh:'主页',   ven:'Home'},
     {k:'liuren', href:'/liuren',  kzh:'小六壬',   ken:'Xiao Liu Ren',  vzh:'小六壬', ven:'Liu Ren'},
-    {k:'jiang',  href:'/jiangshi',kzh:'江氏小六壬',ken:'Jiang School',  vzh:'江氏',   ven:'Jiang'},
     {k:'ziwei',  href:'/ziwei',   kzh:'紫微斗数', ken:'Zi Wei Dou Shu',vzh:'紫微',   ven:'Zi Wei'},
     {k:'bazi',   href:'/bazi',    kzh:'四柱八字', ken:'Four Pillars',  vzh:'四柱',   ven:'BaZi'}
   ];
