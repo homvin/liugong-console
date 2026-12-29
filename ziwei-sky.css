@@ -1,4 +1,4 @@
-body{background:radial-gradient(ellipse 600px 420px at 10% 18%,rgba(150,60,60,.38),transparent),radial-gradient(ellipse 700px 500px at 75% 60%,rgba(40,100,160,.45),transparent),radial-gradient(ellipse 500px 500px at 30% 90%,rgba(30,120,110,.3),transparent),#070a16 fixed!important}
+body{background:radial-gradient(ellipse 600px 420px at 10% 18%,rgba(40,95,155,.30),transparent),radial-gradient(ellipse 700px 500px at 75% 60%,rgba(40,100,160,.45),transparent),radial-gradient(ellipse 500px 500px at 30% 90%,rgba(30,120,110,.3),transparent),#070a16 fixed!important}
 #sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .page{max-width:1440px!important;width:100%;box-sizing:border-box}
 .page .card,.page .readbody{background:rgba(10,13,26,.74)!important;border-color:rgba(152,224,207,.32)!important}
