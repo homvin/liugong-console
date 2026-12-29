@@ -9,7 +9,7 @@ ph.innerHTML='巳午未申辰酉卯戌寅丑子亥'.split('').map(function(z,i){
 out.before(ph);
 new MutationObserver(function(){ph.style.display=out.hidden?'':'none'}).observe(out,{attributes:true,attributeFilter:['hidden']});
 /* 打开页面先放一张示例盘，避免空白 */
-var f=document.getElementById('f'),tag=document.createElement('div'),auto=false;tag.id='demo';out.prepend(tag);
+var f=document.getElementById('f'),tag=document.createElement('div'),auto=false;tag.id='demo';f.after(tag);
 function demo(){
  if(!out.hidden||document.getElementById('d').value)return;
  document.getElementById('d').value='1990-05-17';document.getElementById('hour').value='4';f.querySelector('input[value=male]').checked=true;

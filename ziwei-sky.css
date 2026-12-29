@@ -31,7 +31,7 @@ body{background:radial-gradient(ellipse 600px 420px at 10% 18%,rgba(40,95,155,.3
 .page .zwchart .iztro-palace.focused-palace{background:rgba(170,184,211,.22)!important}
 .page .zwchart .iztro-palace.opposite-palace{background:rgba(147,247,61,.3)!important}
 .page .zwchart .iztro-palace.surrounded-palace{background:rgba(175,244,111,.15)!important}
-#demo{margin:0 0 8px;color:#f3e2b8}
+#demo{margin:12px 0 2px;color:#f3e2b8;font-size:12px;line-height:1.55}
 #mbar{display:none}
 @media(max-width:700px){
 .page{padding:6px 4px 70px!important;display:flex!important;flex-direction:column}
