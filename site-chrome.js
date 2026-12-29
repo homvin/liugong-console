@@ -87,8 +87,8 @@
   function footerHTML(){
     return '<div><span data-zh>六宫观象台是 Parapluie Group 旗下的传统文化可视化小站，仅作文化研究与娱乐参考。</span>'+
       '<span lang="en">Six Palaces is a traditional culture visualisation site by Parapluie Group, for cultural study and entertainment only.</span></div>'+
-      '<div><span data-zh>紫微斗数、四柱八字页的出生信息只在浏览器本地计算，不上传。</span>'+
-      '<span lang="en">Birth details on the Zi Wei and BaZi pages are calculated in your browser and never uploaded.</span></div>';
+      '<div><span data-zh>紫微斗数、四柱八字的排盘在浏览器本地计算；紫微查询解读时会把出生日期、时辰和性别发送到本站服务器。</span>'+
+      '<span lang="en">Zi Wei and BaZi charts are calculated in your browser; fetching a Zi Wei reading sends birth date, hour and sex to our server.</span></div>';
   }
 
   var CSS='';

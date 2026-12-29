@@ -1,0 +1,68 @@
+body{background:radial-gradient(ellipse 600px 420px at 10% 18%,rgba(150,60,60,.38),transparent),radial-gradient(ellipse 700px 500px at 75% 60%,rgba(40,100,160,.45),transparent),radial-gradient(ellipse 500px 500px at 30% 90%,rgba(30,120,110,.3),transparent),#070a16 fixed!important}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.page{max-width:1440px!important;width:100%;box-sizing:border-box}
+.page .card,.page .readbody{background:rgba(10,13,26,.74)!important;border-color:rgba(152,224,207,.32)!important}
+.cwrap{border:1px solid #e8d3a0;padding:5px}
+.zwchart .iztro-astrolabe{background:transparent}
+.zwchart .iztro-palace,.zwchart .iztro-palace-center,#ph>div{background-color:rgba(8,12,28,.55);border-color:rgba(232,211,160,.45)!important}
+.zwchart .iztro-astrolabe-theme-default{--iztro-star-font-size-big:19px;--iztro-star-font-size-small:14px;--iztro-color-major:#fff}
+.zwchart .iztro-palace-major .iztro-star{text-shadow:0 0 10px rgba(160,200,255,.8)}
+.zwchart .iztro-palace-center{position:relative;background-image:radial-gradient(circle,transparent 29%,rgba(152,224,207,.35) 29.4%,transparent 30%,transparent 41%,rgba(152,224,207,.22) 41.4%,transparent 42%),conic-gradient(from 180deg,rgba(233,238,245,.13) 50%,rgba(0,0,0,.25) 0);background-size:100% 100%,46% auto}
+#ph{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,150px);gap:3px;border:1px solid #e8d3a0;padding:5px}
+#ph>div{border:1px solid;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px;color:#f0a6c6}
+#ph>.mid{grid-column:2/4;grid-row:2/4;align-items:center;justify-content:center;color:#f3e2b8;letter-spacing:6px;font-size:20px}
+@media(min-width:1100px){
+.page{display:grid!important;grid-template-columns:minmax(0,1fr) 340px;column-gap:14px;align-content:start;grid-auto-rows:min-content;grid-auto-flow:row dense}
+.page>*{grid-column:2}
+.page>#ph,.page>#out{grid-column:1;grid-row:1/span 12}
+.page>#out[hidden]{display:none}
+.page>#f{display:flex;flex-direction:column;gap:10px;align-self:start}
+}
+@media(max-width:1099px){#ph{display:none}}
+.page>#f>div{width:100%;margin:0}
+.page>#f input[type=date],.page>#f select{width:100%;box-sizing:border-box}
+.page>#f .seg{display:flex;gap:8px;width:100%}.page>#f .seg label{flex:1}.page>#f .seg label span{display:block;width:100%;box-sizing:border-box;text-align:center;padding:9px 0}
+.page>#f .btns{display:flex;gap:8px}.page>#f .btns .go{flex:2}.page>#f .btns .rnd{flex:1}
+.page .zwchart .iztro-palace-adj{display:inline-flex!important;color:#e8c9a8}
+.page .cwrap,.page .zwchart,.page .zwchart .iztro-astrolabe,.page .zwchart [class*="astrolabe-theme"]{background:transparent!important}
+.page .zwchart .iztro-astrolabe .iztro-palace:not(.focused-palace):not(.opposite-palace):not(.surrounded-palace){background:rgba(8,12,28,.52)!important}
+.page .zwchart .iztro-astrolabe .iztro-center-palace{background-color:rgba(8,12,28,.3)!important;background-image:none!important}
+.page .zwchart .iztro-palace-major .iztro-star{font-size:19px}
+.page .zwchart .iztro-palace.focused-palace{background:rgba(170,184,211,.22)!important}
+.page .zwchart .iztro-palace.opposite-palace{background:rgba(147,247,61,.3)!important}
+.page .zwchart .iztro-palace.surrounded-palace{background:rgba(175,244,111,.15)!important}
+#demo{margin:0 0 8px;color:#f3e2b8}
+#mbar{display:none}
+@media(max-width:700px){
+.page{padding:6px 4px 70px!important;display:flex!important;flex-direction:column}
+.page>#out{order:-1}.page>.pagetitle{order:-2}
+.page #out .hint{display:none}
+.page .cwrap{padding:2px;overflow:visible}
+.page .zwchart{width:100%!important;min-width:0!important}
+.page .zwchart .iztro-astrolabe{width:100%!important;min-width:0!important;gap:1px;padding:0;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(168px,auto))!important}
+.page .zwchart .iztro-palace{display:flex!important;flex-wrap:wrap;align-content:flex-start;gap:0 1px;padding:2px;min-width:0;overflow:hidden}
+.page .zwchart .iztro-palace-major,.page .zwchart .iztro-palace-minor,.page .zwchart .iztro-palace-adj{display:flex!important;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:1px;margin:0;text-align:left}
+.page .zwchart .iztro-palace-adj>div{display:contents}
+.page .zwchart .iztro-palace .iztro-star{writing-mode:vertical-rl;white-space:nowrap;line-height:1.1;font-size:11px!important;margin:0}
+.page .zwchart .iztro-palace-major .iztro-star{font-size:13px!important}
+.page .zwchart .iztro-star i{font-style:normal;font-size:9px}
+.page .zwchart .iztro-palace-horo-star,.page .zwchart .iztro-palace-fate{display:none!important}
+.page .zwchart .iztro-palace-footer{width:100%;margin-top:auto;display:flex!important;flex-direction:column;align-items:center;gap:0;font-size:11px}
+.page .zwchart .iztro-palace-footer>div{display:flex;flex-direction:column;align-items:center;margin:0}
+.page .zwchart .iztro-palace-scope-decadal{font-size:10px}
+.page .zwchart .iztro-palace-gz{font-size:11px;color:#98e0cf}
+.page .zwchart .iztro-palace-name{font-size:12px;color:#f0a6c6}
+.page .zwchart .iztro-center-palace{font-size:9.5px;line-height:1.35;overflow:hidden}
+.page .zwchart .iztro-center-palace .center-title{font-size:12px;padding:2px}
+.page .zwchart .iztro-center-palace ul.basic-info{margin:4px;column-gap:4px}
+.page .zwchart .iztro-center-palace ul.basic-info *{font-size:9.5px}
+#mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px;background:rgba(7,10,22,.95);border-top:1px solid #25282e}
+#mbar button{flex:1;min-height:42px;font:inherit;border:1px solid #98e0cf;background:transparent;color:#98e0cf;border-radius:6px}
+#mbar button+button{background:#98e0cf;color:#06100d;font-weight:700}
+}
+@media(max-width:700px){
+.page .zwchart .iztro-palace{position:relative;padding-bottom:50px!important}
+.page .zwchart .iztro-palace-footer{position:absolute;left:0;bottom:2px;line-height:1.3}
+.page .zwchart .iztro-palace-name{font-size:11px;white-space:nowrap}
+}
+@media(max-width:700px){.page .zwchart .iztro-palace-name,.page .zwchart .iztro-palace-name *{font-size:10px!important}}

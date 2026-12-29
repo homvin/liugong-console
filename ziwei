@@ -119,6 +119,7 @@ select{width:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1p
 .embed .hact{display:none}
 </style>
 <script src="site-chrome.js"></script>
+<link rel="stylesheet" href="ziwei-sky.css">
 </head>
 <body>
 <header id="siteHeader"></header>
@@ -503,14 +504,14 @@ var D={zh:{title:'紫微斗数命盘',sub:'输入出生日期、时辰与性别�
  baziK:'四柱八字',baziV:'四柱',noteK:'记录',noteV:'00',
  ariaHome:'主页',ariaJiang:'江氏小六壬',ariaZiwei:'紫微斗数',ariaBazi:'四柱八字',
  about:'六宫观象台是 Parapluie Group 旗下的传统文化可视化小站，仅作文化研究与娱乐参考。',footPrivacy:'紫微斗数页的出生信息只在浏览器本地计算，不上传、不保存。',
- privacy:'命盘在你的浏览器里本地计算：出生信息不上传、不保存。解读数据由本站后端查表返回（接口接入中）。',
+ privacy:'命盘在你的浏览器里本地计算；查询解读时，出生日期、时辰和性别会发送到本站服务器。',
  fd:'公历出生日期',fh:'出生时辰',fg:'性别',gf:'女',gm:'男',go:'生成命盘',rs:'清空',
  h0:'早子时 00:00–00:59',h12:'晚子时 23:00–23:59（按次日早子时排）',h1:'丑时 01:00–02:59',h2:'寅时 03:00–04:59',h3:'卯时 05:00–06:59',h4:'辰时 07:00–08:59',h5:'巳时 09:00–10:59',
  h6:'午时 11:00–12:59',h7:'未时 13:00–14:59',h8:'申时 15:00–16:59',h9:'酉时 17:00–18:59',h10:'戌时 19:00–20:59',h11:'亥时 21:00–22:59',
- gn:'按出生地当地钟表时间选择时辰；未做真太阳时与夏令时校正。不需要姓名，也不记录任何信息。',swipe:'提示：命盘较宽，可以左右滑动查看完整。',
+ gn:'按出生地当地钟表时间选择时辰；未做真太阳时与夏令时校正。不需要姓名。',swipe:'提示：命盘较宽，可以左右滑动查看完整。',
  e1:'请填写出生日期。',e2:'请选择出生时辰。',e3:'请选择性别。',e4:'日期超出范围：支持 1950 年 1 月 1 日到 2050 年 12 月 31 日。',e5:'排盘失败，请检查日期与时辰。',
  adj:'',adj2:'',
- disc:'传统文化参考娱乐，不构成决策依据。解读数据来自 CC BY 4.0 授权资料；其中引用的倪海厦《天纪》原话不在授权范围内，展示时已剔除。',credit:'排盘引擎：iztro（MIT）；盘面组件：react-iztro（MIT）。',lic:'开源许可声明',
+ disc:'传统文化参考娱乐，不构成决策依据。解读数据来自《紫微斗数开源解读数据集》v5.0-1950-2050（github.com/Renhuai123/ziwei-doushu，CC BY 4.0），有删改；其中引用的倪海厦《天纪》原话不在授权范围内，展示时已剔除。',credit:'排盘引擎：iztro（MIT）；盘面组件：react-iztro（MIT）。',lic:'开源许可声明',
  rTitle:'命盘解读',rph:'解读数据接口接入中，稍后开放。命盘结构已可正常查看。',rload:'正在获取解读…',rerr:'解读暂时无法获取，请稍后重试。',rnone:'这张盘的解读暂未收录，请检查出生信息。',
  ren:'English coming soon',rna:'该维度的解读暂缺。',rnone:'Reading not found for this chart. Please check the birth details.',rerr:'Reading is temporarily unavailable. Please try again later.',rload:'Loading reading…',
  rtabs:['总览','性格','感情','事业','财运','健康','兄弟','子女','迁移','人际','田宅','福德','父母'],
@@ -522,14 +523,14 @@ en:{title:'Ziwei Dou Shu Chart',sub:'Enter your birth date, hour and gender to d
  baziK:'BAZI',baziV:'bazi',noteK:'NOTES',noteV:'00',
  ariaHome:'Home',ariaJiang:'Jiang Xiao Liu Ren',ariaZiwei:'Ziwei Dou Shu',ariaBazi:'Four Pillars of Destiny',
  about:'Six Palaces Console is an independent cultural project by Parapluie Group — for cultural interest and reflection only.',footPrivacy:'On the Ziwei Dou Shu page, birth details stay in your browser — nothing is uploaded or stored.',
- privacy:'The chart is calculated in your browser. Birth details are not uploaded or stored. Interpretation data is looked up by this site’s backend (endpoint coming online).',
+ privacy:'The chart is calculated in your browser. To fetch the reading, your birth date, hour and sex are sent to our server.',
  fd:'Date of birth (Gregorian)',fh:'Birth hour',fg:'Gender',gf:'Female',gm:'Male',go:'Draw chart',rs:'Clear',
  h0:'Early Zi · 00:00–00:59',h12:'Late Zi · 23:00–23:59 (counted as next day)',h1:'Chou · 01:00–02:59',h2:'Yin · 03:00–04:59',h3:'Mao · 05:00–06:59',h4:'Chen · 07:00–08:59',h5:'Si · 09:00–10:59',
  h6:'Wu hour · 11:00–12:59',h7:'Wei hour · 13:00–14:59',h8:'Shen hour · 15:00–16:59',h9:'You hour · 17:00–18:59',h10:'Xu hour · 19:00–20:59',h11:'Hai hour · 21:00–22:59',
  gn:'Choose the hour by your local clock time. No true-solar-time or daylight-saving correction. No name is asked for and nothing is recorded.',swipe:'Tip: the chart is wide. Swipe sideways to see all of it.',
  e1:'Please enter a date of birth.',e2:'Please choose a birth hour.',e3:'Please choose a gender.',e4:'Date out of range: 1 Jan 1950 to 31 Dec 2050 is supported.',e5:'Could not draw the chart. Please check the date and hour.',
  adj:'',adj2:'',
- disc:'For cultural reference and entertainment only — not a basis for decisions. Interpretations come from CC BY 4.0 material; quotations from Ni Haixia’s Tian Ji are outside that licence and have been removed.',credit:'Chart engine: iztro (MIT). Display component: react-iztro (MIT).',lic:'Open-source notices',
+ disc:'For cultural reference and entertainment only — not a basis for decisions. Interpretations come from the Ziwei Doushu open interpretation dataset v5.0-1950-2050 (github.com/Renhuai123/ziwei-doushu, CC BY 4.0), modified; quotations from Ni Haixia’s Tian Ji are outside that licence and have been removed.',credit:'Chart engine: iztro (MIT). Display component: react-iztro (MIT).',lic:'Open-source notices',
  rTitle:'Chart reading',rph:'The interpretation endpoint is being connected and will open soon. The chart itself is ready to view.',rload:'Loading reading…',rerr:'The reading is temporarily unavailable. Please try again later.',
  ren:'English coming soon',rna:'No reading available for this topic yet.',
  rtabs:['Overview','Personality','Love','Career','Wealth','Health','Siblings','Children','Travel','Friends','Home','Spirit','Parents'],
@@ -661,5 +662,6 @@ applyStatic();
 window.__zw={plan:plan,astro:window.ZWC.astro,setLang:setLang,loadReading:loadReading};
 })();
 </script>
+<script src="ziwei-sky.js"></script>
 </body>
 </html>
