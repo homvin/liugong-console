@@ -2579,5 +2579,77 @@ if(typeof syncReading==='function')syncReading();
 </script>
 
 <script src="jiang-core.js"></script><script src="jiang-mode.js"></script>
+<script>/* 英文版简化入口：只在英文界面启用，驱动原有控件，不改算法 */
+(function(){
+var $=function(i){return document.getElementById(i)},box=document.querySelector('.livebox');if(!box)return;
+var TOPICS=[[0,'Money'],[1,'Love'],[2,'Lost item'],[3,'Waiting'],[4,'Travel'],[7,'My plans'],[8,'Conflict'],[null,'Just overall']];
+var HEAD={'大安':'Steady','留连':'Go slow','速喜':'Good news is close','赤口':'Watch your words','小吉':'A small yes','空亡':'Not yet'};
+var css=document.createElement('style');css.textContent=
+'#en{position:absolute;right:16px;top:12px;width:560px;max-height:calc(100% - 24px);overflow:auto;z-index:50;box-sizing:border-box;background:rgba(10,12,16,.95);border:1px solid #98e0cf;border-radius:10px;padding:14px 22px;color:#f4f5f7;display:flex;flex-direction:column;gap:9px}'+
+'#en[hidden],#enBack[hidden]{display:none}#en button,#en input{font:inherit;color:inherit;background:#13151a;border:1px solid #3a3e46;border-radius:8px;cursor:pointer;min-height:40px}'+
+'#en h3{margin:0;font-size:18px}#en h3 b{color:#98e0cf;margin-right:8px}#en .row{display:flex;gap:8px}#en input{flex:1;min-width:0;text-align:center;font-size:30px;padding:4px}'+
+'#en .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#en .g button[aria-pressed=true]{border-color:#98e0cf;background:#1d302c}'+
+'#en .go{background:#98e0cf;color:#06100d;font-weight:700;font-size:19px;min-height:50px}#en .ln{border:0;background:none;color:#8a8f99;font-size:12px;min-height:24px;padding:0;text-decoration:underline}'+
+'#enBack{position:absolute;right:16px;top:12px;z-index:51;font:inherit;background:#98e0cf;color:#06100d;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}'+
+'@media(max-width:1000px){#en{position:relative;right:auto;top:auto;width:calc(100vw - 20px);min-width:0;max-width:calc(100vw - 20px);max-height:none;margin:10px;padding:14px 12px}#en .row{flex-wrap:wrap}#en .row input{flex:1 1 0;width:0}#en .row input~button:not(.ln){flex:1 1 100%}#en .g{grid-template-columns:repeat(2,minmax(0,1fr))}#enBack{position:static;margin:10px}}';
+css.textContent+='body.en-l #xKinds button:nth-of-type(6),body.en-l #xKinds button:nth-of-type(7),body.en-l #xKinds button:nth-of-type(10){display:none!important}';
+css.textContent+='body.en-s #rdPanel{display:none!important}body.en-card #xPalWrap{visibility:hidden}';
+document.head.appendChild(css);
+var cls=function(s,c){document.body.classList.toggle('en-s',s);document.body.classList.toggle('en-card',c)};
+var card=document.createElement('div');card.id='en';box.before(card);
+var back=document.createElement('button');back.id='enBack';back.type='button';back.textContent='← Simple view';back.hidden=true;box.before(back);
+var nums=['','',''],topic=null,stage=0,full=false,timer;
+function el(t,a,txt){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function btn(txt,cls,fn){var b=el('button',{type:'button','class':cls||''},txt);b.onclick=fn;return b}
+function rnd(){return 1+Math.floor(Math.random()*99)}
+function h3(n,t){var h=el('h3');h.append(el('b',null,n),t);return h}
+function start(){
+ clearInterval(timer);card.innerHTML='';card.hidden=false;cls(true,true);
+ card.append(el('div',{style:'font-size:12px;color:#8a8f99'},'Ask one question in your head, then:'),h3('1','Pick 3 numbers (1–99)'));
+ var row=el('div',{'class':'row'}),ins=nums.map(function(v,i){var n=el('input',{type:'number',min:1,max:99,inputmode:'numeric','aria-label':'Number '+(i+1)});n.value=v;n.oninput=function(){nums[i]=n.value};row.append(n);return n});
+ row.append(btn('Surprise me','',function(){ins.forEach(function(n,i){n.value=nums[i]=rnd()})}));card.append(row,h3('2','Choose a topic'));
+ var g=el('div',{'class':'g'}),st=el('div',{'class':'g',style:'grid-template-columns:1fr 1fr'});
+ function paint(){g.innerHTML='';TOPICS.forEach(function(t){var b=btn(t[1],'',function(){topic=t[0];paint()});b.setAttribute('aria-pressed',topic===t[0]);g.append(b)});
+  st.innerHTML='';st.style.display=topic===1?'grid':'none';['Not together yet','Together'].forEach(function(t,i){var b=btn(t,'',function(){stage=i;paint()});b.setAttribute('aria-pressed',stage===i);st.append(b)})}
+ paint();
+ var warn=el('div',{style:'font-size:13px;color:#f0a6c6',role:'alert'});
+ var links=el('div',{'class':'row',style:'justify-content:space-between'});
+ links.append(btn('Lunar date & other options','ln',function(){card.hidden=true;cls(false,false);box.style.visibility='';back.hidden=false}),btn('How it works','ln',function(){warn.style.color='#8a8f99';warn.textContent='Your three numbers are counted around six “palaces”. Where the count ends is your answer. It is a folk tradition, for reflection and fun.'}));
+ card.append(g,st,btn('③ Get my reading','go',function(){
+  if(!nums.every(function(v){return +v>=1&&+v<=99})){warn.style.color='#f0a6c6';warn.textContent='Enter three numbers from 1 to 99, or tap “Surprise me”.';return}cast()}),warn,links);
+}
+function pressed(b){return b.getAttribute('aria-pressed')==='true'}
+function cast(){
+ $('xModeN').click();['xN1','xN2','xN3'].forEach(function(id,i){var n=$(id);n.value=nums[i];n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}))});
+ var ks=$('xKinds').querySelectorAll('button');
+ if(topic===null)ks.forEach(function(b){if(pressed(b))b.click()});else if(!pressed(ks[topic]))ks[topic].click();
+ if(topic===1){var s=$('yStageRow').querySelectorAll('button')[stage];if(s)s.click()}
+ card.hidden=true;cls(true,false);$('xCast').click();
+ var prev='',same=0,n=0;
+ timer=setInterval(function(){var now=['rdZh','rdSig','rdMean','rdWatch','rdAct'].map(function(i){return $(i)?$(i).textContent:''}).join('|');
+  same=now===prev?same+1:0;prev=now;n++;if((n>8&&same>=6&&$('rdAct')&&$('rdAct').textContent)||n>100){clearInterval(timer);result()}},300);
+}
+function result(){
+ var zh=($('rdZh').textContent||'').trim(),name=TOPICS.filter(function(t){return t[0]===topic})[0][1];card.innerHTML='';card.hidden=false;cls(true,true);
+ var more=el('div',{style:'display:none;font-size:14px;line-height:1.6;color:#cfd2d8'});
+ more.append(el('p',null,$('rdMean').textContent),el('p',null,'Worth noting: '+$('rdWatch').textContent));
+ var act=el('div',{style:'border-left:4px solid #98e0cf;padding-left:12px;font-size:17px;line-height:1.5'});act.append(el('b',null,'Try this: '),$('rdAct').textContent);
+ card.append(el('div',{style:'font-size:12px;color:#8a8f99'},name+' · your numbers '+nums.join(', ')),el('div',{style:'font-size:36px;color:#98e0cf'},HEAD[zh]||$('rdNm').textContent),el('div',{style:'font-size:13px;color:#8a8f99'},zh+' · '+$('rdNm').textContent),el('div',{style:'font-size:19px;line-height:1.5'},$('rdSig').textContent),act,
+  btn('Read more ▾','',function(){more.style.display=more.style.display==='none'?'block':'none'}),more,btn('Ask another question','go',function(){nums=['','',''];topic=null;start()}),el('div',{style:'font-size:11px;color:#8a8f99'},'For reflection and fun, not advice.'));
+}
+var how=[];
+function apply(){
+ var en=(window.SiteChrome&&SiteChrome.lang)==='en';clearInterval(timer);document.body.classList.toggle('en-l',en);
+ how.forEach(function(x){x[0].style.visibility=''});how=[];back.hidden=true;
+ if(en){box.style.visibility='hidden';[].forEach.call(box.parentNode.children,function(e){if(e!==box&&e!==card&&e!==back&&/how it works/i.test(e.textContent)&&!e.querySelector('#xPal')){e.style.visibility='hidden';how.push([e])}});if(matchMedia('(max-width:1000px)').matches)box.style.display='none';start()}
+ else{card.hidden=true;cls(false,false);box.style.visibility='';box.style.display=''}
+}
+back.onclick=function(){box.style.display='';apply()};
+var oldBack=function(){box.style.display=''};
+card.addEventListener('click',function(e){if(/other options/.test(e.target.textContent))oldBack()});
+window.addEventListener('site-lang',function(){setTimeout(apply,50)});
+apply();
+})();
+</script>
 </body>
 </html>
